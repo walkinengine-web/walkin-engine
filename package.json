@@ -1,0 +1,61 @@
+{
+  "name": "@walkin/engine",
+  "private": true,
+  "version": "1.0.0",
+  "description": "WalkIn Engine - AI Business Growth Platform",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "cd apps/api && npm run start:dev",
+    "dev:web": "cd apps/web && npm run dev",
+    "build": "npm run build:api && npm run build:web",
+    "build:api": "cd apps/api && npm run build",
+    "build:web": "cd apps/web && npm run build",
+    "test": "npm run test:api && npm run test:web",
+    "test:api": "cd apps/api && npm run test",
+    "test:web": "cd apps/web && npm run test",
+    "lint": "npm run lint:api && npm run lint:web",
+    "lint:api": "cd apps/api && npm run lint",
+    "lint:web": "cd apps/web && npm run lint",
+    "db:migrate": "cd apps/api && npx prisma migrate deploy",
+    "db:seed": "cd apps/api && npx ts-node prisma/seed.ts",
+    "db:generate": "npx prisma generate --schema packages/database/prisma/schema.prisma",
+    "db:studio": "cd apps/api && npx prisma studio",
+    "setup": "tsx scripts/setup.ts",
+    "health": "tsx scripts/health.ts",
+    "integrations:check": "tsx scripts/check-integrations.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.54.0",
+    "eslint-config-next": "^14.0.4",
+    "eslint-config-prettier": "^10.1.9",
+    "prettier": "^3.1.0",
+    "tsx": "^4.6.2",
+    "typescript": "^5.3.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "overrides": {
+    "tar": "^8.1.5",
+    "uuid": "^11.1.1",
+    "file-type": "^21.3.2",
+    "picomatch": "^4.0.7",
+    "postcss": "^8.5.34"
+  },
+  "dependencies": {
+    "@nestjs/config": "^4.0.4",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "helmet": "^8.3.0",
+    "razorpay": "^2.9.8"
+  }
+}

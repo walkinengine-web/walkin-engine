@@ -1,0 +1,11 @@
+{
+  "id": "ind_fitness",
+  "section": "07 Industries",
+  "title": "Fitness & Gyms",
+  "format": "JPG/PNG",
+  "size": "800x600",
+  "transparent": false,
+  "saveTo": "apps/web/public/assets/images/industry_fitness.png",
+  "animation": "card fade/scale-in on scroll; image zoom on hover",
+  "copyPaste": "A bright, friendly, clean photograph of a modern gym interior with dumbbells, a rack and a treadmill, energetic and spotless, landscape 4:3 crop, sharp and professional. No text, no watermark, no visible people's faces, no harsh shadows."
+}

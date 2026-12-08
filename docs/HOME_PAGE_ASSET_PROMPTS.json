@@ -1,0 +1,465 @@
+{
+  "meta": {
+    "project": "WalkIn Engine - Home / Landing page (fully-animated rebuild)",
+    "purpose": "Per-asset generation spec. Every raster image has a ready-to-paste TEXT prompt for an image model (Midjourney / DALL-E / Flux / Ideogram / Gemini-Image). Every icon is given as CODE (inline SVG) so no image generation is needed. Every decorative background has a CSS/SVG recipe so it can be animated in code instead of a baked PNG.",
+    "frontendRoot": "apps/web",
+    "generatedFor": "apps/web/src/components/landing/*",
+    "howToUse": [
+      "1) Raster images: run the 'prompt' field through an image model, export PNG, save to the 'file' path. Match 'targetDims' (3x hero, 2-3x thumbnails). Keep 'transparent' assets as PNG with alpha.",
+      "2) Icons: do NOT image-generate. Paste the 'svg' string into src/components/landing/icons.tsx (or save public/assets/icons/<id>.svg). Recolor via CSS text color (stroke=currentColor).",
+      "3) Backgrounds: prefer the 'css' / 'svg' recipe (animatable). Use 'imagePrompt' only as a fallback.",
+      "4) Priority: P0 = already referenced in the landing code (do these first). P1 = asset-pack extras, wire in when you add the section."
+    ],
+    "sourceOfTruth": {
+      "copy": "apps/web/src/components/landing/data.ts",
+      "components": "apps/web/src/components/landing/*.tsx",
+      "existingIcons": "apps/web/public/assets/icons/*.svg + apps/web/src/components/landing/icons.tsx"
+    }
+  },
+
+  "brand": {
+    "colors": {
+      "lime": "#C6F432",
+      "limeText": "#8FD400",
+      "ink": "#10130C",
+      "inkSoft": "#11130E",
+      "offWhite": "#F7F8F2",
+      "accentOrange": "#FF7A1A",
+      "cardSoft": "#EEF3E4"
+    },
+    "style": "Modern SaaS marketing illustration. Soft rounded geometry, generous whitespace, subtle 2.5D, crisp edges, friendly and professional. Consistent lighting and material across every asset. Off-white/cream base, ink text, lime and orange accents. Flat-illustration finish with a light soft shadow, NOT photorealistic.",
+    "mascot": "A friendly approachable cartoon robot. Rounded light-gray/white body, big soft GREEN glowing eyes, small friendly smile, short stubby rounded arms, a lime-green 'W' logo on its chest, subtle soft drop shadow. 3D-ish soft rendering with a clean flat finish. Always the same character across all poses.",
+    "globalDo": [
+      "Keep the mascot identical across every pose",
+      "Keep the lime+orange accent system consistent",
+      "Transparent background for mascot + icon-style assets",
+      "No readable text baked into images (text is added in code)",
+      "High resolution, clean edges, consistent shadows"
+    ],
+    "globalAvoid": [
+      "watermarks, logos other than the W mark, photorealism, harsh black outlines, muddy colors, clutter, extra UI text, inconsistent mascot design"
+    ]
+  },
+
+  "images": {
+    "priority0_inUse": [
+      {
+        "id": "hero_robot_mascot",
+        "category": "mascot",
+        "file": "apps/web/public/assets/images/hero_robot_mascot.png",
+        "type": "raster", "format": "PNG", "transparent": true,
+        "currentDims": "250x282", "targetDims": "750x846", "aspect": "approx 5:6",
+        "displayIn": "Hero right column, ~190-220px wide, floating (class wink-float) over a dashed orbit ring + halo glow",
+        "animation": "gentle vertical float loop; eyes can blink; halo glow pulse; on hover the mascot tilts/waves",
+        "alt": "WalkIn Engine robot mascot with its growth dashboard",
+        "prompt": "A single friendly cartoon robot mascot standing, full body, rounded light-gray and white body, big soft green glowing round eyes, small friendly smile, short stubby arms, a lime-green letter-W logo on the chest, subtle soft drop shadow, 3D-ish soft rendering with a clean flat illustration finish, off-white transparent background, isolated character, high detail, consistent SaaS marketing style",
+        "negativePrompt": "text, watermark, photorealistic, harsh shadows, multiple robots, clutter, logo other than W"
+      },
+      {
+        "id": "hero_lime_orange_abstract_shape",
+        "category": "background",
+        "file": "apps/web/public/assets/images/hero_lime_orange_abstract_shape.png",
+        "type": "raster", "format": "PNG", "transparent": true,
+        "currentDims": "215x240", "targetDims": "900x1000", "aspect": "roughly 9:10",
+        "displayIn": "Absolute right-0 top-0, fills ~60% width (max 820px) of the hero as a soft backdrop",
+        "animation": "slow drift/scale (14s ease-in-out loop) or parallax on scroll",
+        "prompt": "Abstract soft gradient mesh shape for a website hero backdrop, smooth blended blobs of lime green #C6F432 and warm orange #FF7A1A over a transparent/cream field, soft airbrushed edges, subtle geometric rounded forms, clean modern SaaS aesthetic, no text, no hard edges, isolated on transparent background",
+        "negativePrompt": "text, watermark, harsh lines, photorealism, dark background, noise",
+        "note": "Prefer the CSS/SVG recipe in 'backgrounds' so it can animate; this image is a static fallback."
+      },
+      {
+        "id": "industry_salons",
+        "category": "industry",
+        "file": "apps/web/public/assets/images/industry_salons.png",
+        "type": "raster", "format": "PNG", "transparent": false,
+        "currentDims": "135x95", "targetDims": "512x360", "aspect": "4:3",
+        "displayIn": "Industries carousel card (Salons & Spas), object-cover, ink gradient overlay + label on top",
+        "animation": "card fade/scale-in on scroll, subtle image zoom on hover",
+        "prompt": "Clean modern flat-illustration card scene of a luxury salon and spa interior, a mirror station with stylish chairs and soft plant accents, lime green and cream palette with one warm orange accent, soft rounded shapes, subtle 2.5D, no people, no text, consistent SaaS marketing style",
+        "negativePrompt": "text, watermark, photorealism, clutter, dark moody lighting"
+      },
+      {
+        "id": "industry_restaurants",
+        "category": "industry",
+        "file": "apps/web/public/assets/images/industry_restaurants.png",
+        "type": "raster", "format": "PNG", "transparent": false,
+        "currentDims": "135x95", "targetDims": "512x360", "aspect": "4:3",
+        "displayIn": "Industries carousel card (Restaurants & Cafes)",
+        "animation": "same as other industry cards",
+        "prompt": "Clean modern flat-illustration card scene of a cozy cafe and restaurant, a small table with a cup, a pastry and a menu board, warm lime green and cream palette with orange accent, soft rounded shapes, subtle 2.5D, no people, no text, consistent SaaS marketing style",
+        "negativePrompt": "text, watermark, photorealism, clutter"
+      },
+      {
+        "id": "industry_clinics",
+        "category": "industry",
+        "file": "apps/web/public/assets/images/industry_clinics.png",
+        "type": "raster", "format": "PNG", "transparent": false,
+        "currentDims": "135x95", "targetDims": "512x360", "aspect": "4:3",
+        "displayIn": "Industries carousel card (Clinics & Healthcare)",
+        "animation": "same as other industry cards",
+        "prompt": "Clean modern flat-illustration card scene of a bright friendly medical clinic, a consultation desk with a monitor and a subtle cross symbol, mint/lime green and cream palette, soft rounded shapes, subtle 2.5D, no people, no text, consistent SaaS marketing style",
+        "negativePrompt": "text, watermark, photorealism, gore, clutter"
+      },
+      {
+        "id": "industry_retail",
+        "category": "industry",
+        "file": "apps/web/public/assets/images/industry_retail.png",
+        "type": "raster", "format": "PNG", "transparent": false,
+        "currentDims": "135x95", "targetDims": "512x360", "aspect": "4:3",
+        "displayIn": "Industries carousel card (Retail Stores)",
+        "animation": "same as other industry cards",
+        "prompt": "Clean modern flat-illustration card scene of a small boutique retail storefront, a display shelf with products and a hanging sign, lime green and cream palette with an orange accent, soft rounded shapes, subtle 2.5D, no people, no text, consistent SaaS marketing style",
+        "negativePrompt": "text, watermark, photorealism, clutter"
+      },
+      {
+        "id": "industry_pet_care",
+        "category": "industry",
+        "file": "apps/web/public/assets/images/industry_pet_care.png",
+        "type": "raster", "format": "PNG", "transparent": false,
+        "currentDims": "135x95", "targetDims": "512x360", "aspect": "4:3",
+        "displayIn": "Industries carousel card (Pet Care & Grooming)",
+        "animation": "same as other industry cards",
+        "prompt": "Clean modern flat-illustration card scene of a pet care and grooming shop, a friendly dog near a grooming table with paw-print accents, lime green and cream palette, soft rounded shapes, subtle 2.5D, no text, consistent SaaS marketing style",
+        "negativePrompt": "text, watermark, photorealism, clutter, scary dog"
+      },
+      {
+        "id": "industry_fitness",
+        "category": "industry",
+        "file": "apps/web/public/assets/images/industry_fitness.png",
+        "type": "raster", "format": "PNG", "transparent": false,
+        "currentDims": "135x95", "targetDims": "512x360", "aspect": "4:3",
+        "displayIn": "Industries carousel card (Fitness & Gyms)",
+        "animation": "same as other industry cards",
+        "prompt": "Clean modern flat-illustration card scene of a modern gym, dumbbells and a treadmill silhouette with subtle motion lines, lime green and cream palette with an energetic orange accent, soft rounded shapes, subtle 2.5D, no people, no text, consistent SaaS marketing style",
+        "negativePrompt": "text, watermark, photorealism, clutter"
+      },
+      {
+        "id": "industry_home_services",
+        "category": "industry",
+        "file": "apps/web/public/assets/images/industry_home_services.png",
+        "type": "raster", "format": "PNG", "transparent": false,
+        "currentDims": "135x95", "targetDims": "512x360", "aspect": "4:3",
+        "displayIn": "Industries carousel card (Home Services)",
+        "animation": "same as other industry cards",
+        "prompt": "Clean modern flat-illustration card scene of home services, a friendly house outline with a wrench and a sparkle, lime green and cream palette, soft rounded shapes, subtle 2.5D, no people, no text, consistent SaaS marketing style",
+        "negativePrompt": "text, watermark, photorealism, clutter"
+      },
+      {
+        "id": "industry_professional_services",
+        "category": "industry",
+        "file": "apps/web/public/assets/images/industry_professional_services.png",
+        "type": "raster", "format": "PNG", "transparent": false,
+        "currentDims": "140x95", "targetDims": "512x360", "aspect": "4:3",
+        "displayIn": "Industries carousel card (Professional Services)",
+        "animation": "same as other industry cards",
+        "prompt": "Clean modern flat-illustration card scene of a professional services office, a desk with a laptop, a briefcase and a subtle graph, lime green and cream palette, soft rounded shapes, subtle 2.5D, no people, no text, consistent SaaS marketing style",
+        "negativePrompt": "text, watermark, photorealism, clutter"
+      },
+      {
+        "id": "workflow_connect_step",
+        "category": "workflow",
+        "file": "apps/web/public/assets/images/workflow_connect_step.png",
+        "type": "raster", "format": "PNG", "transparent": false,
+        "currentDims": "185x125", "targetDims": "600x400", "aspect": "3:2",
+        "displayIn": "How-It-Works step 1 (Connect - Add your business: GBP, website, and more)",
+        "animation": "step card reveal; icons inside can pulse; a connect line animates when the step is active",
+        "prompt": "Clean modern flat-illustration for a onboarding step titled concept Connect, showing a business being linked to platforms, a storefront tile connected by a glowing line to small platform nodes (a search globe and a website window), lime green and cream palette, soft rounded shapes, subtle 2.5D, no readable text, consistent SaaS marketing style",
+        "negativePrompt": "text, watermark, photorealism, clutter, dark background"
+      },
+      {
+        "id": "workflow_understand_step",
+        "category": "workflow",
+        "file": "apps/web/public/assets/images/workflow_understand_step.png",
+        "type": "raster", "format": "PNG", "transparent": false,
+        "currentDims": "195x125", "targetDims": "600x400", "aspect": "3:2",
+        "displayIn": "How-It-Works step 2 (Understand - AI analyzes your business and market)",
+        "animation": "scan/analysis sweep; data points light up in sequence",
+        "prompt": "Clean modern flat-illustration for a step titled concept Understand, a friendly robot with glowing eyes scanning a simple business dashboard, small data sparklines and a magnifying-glass motif, lime green and cream palette, soft rounded shapes, subtle 2.5D, no readable text, consistent SaaS marketing style",
+        "negativePrompt": "text, watermark, photorealism, clutter, dark background"
+      },
+      {
+        "id": "workflow_discover_step",
+        "category": "workflow",
+        "file": "apps/web/public/assets/images/workflow_discover_step.png",
+        "type": "raster", "format": "PNG", "transparent": false,
+        "currentDims": "190x125", "targetDims": "600x400", "aspect": "3:2",
+        "displayIn": "How-It-Works step 3 (Discover - Get opportunities, issues and priorities)",
+        "animation": "opportunity chips pop in; a highlighted insight pulses",
+        "prompt": "Clean modern flat-illustration for a step titled concept Discover, a lightbulb and small opportunity cards with an up arrow and a target icon, ranked list motif, lime green and cream palette, soft rounded shapes, subtle 2.5D, no readable text, consistent SaaS marketing style",
+        "negativePrompt": "text, watermark, photorealism, clutter, dark background"
+      },
+      {
+        "id": "workflow_take_action_step",
+        "category": "workflow",
+        "file": "apps/web/public/assets/images/workflow_take_action_step.png",
+        "type": "raster", "format": "PNG", "transparent": false,
+        "currentDims": "225x125", "targetDims": "600x400", "aspect": "3:2",
+        "displayIn": "How-It-Works step 4 (Take Action - Approve and track real improvements)",
+        "animation": "check marks tick on; a progress bar fills",
+        "prompt": "Clean modern flat-illustration for a step titled concept Take Action, a friendly robot giving a thumbs-up next to a checklist with check marks and a small rising bar chart, lime green and cream palette, soft rounded shapes, subtle 2.5D, no readable text, consistent SaaS marketing style",
+        "negativePrompt": "text, watermark, photorealism, clutter, dark background"
+      },
+      {
+        "id": "platform_video_banner",
+        "category": "cta",
+        "file": "apps/web/public/assets/images/platform_video_banner.png",
+        "type": "raster", "format": "PNG", "transparent": false,
+        "currentDims": "540x165", "targetDims": "1080x338", "aspect": "approx 3.2:1 wide",
+        "displayIn": "Final CTA section banner (See the platform in action), with a play button overlay in code",
+        "animation": "soft scene motion (parallax), play button pulse on hover",
+        "prompt": "Ultra-wide modern banner for a product video, a stylized dashboard interface with a soft depth-of-field, small abstract data tiles, lime green and cream palette with an orange accent, a subtle centered circular play motif, clean SaaS marketing style, no readable text, no watermark",
+        "negativePrompt": "text, watermark, photorealism, busy clutter, hard edges"
+      },
+      {
+        "id": "background_dark_lime_wave",
+        "category": "background",
+        "file": "apps/web/public/assets/images/background_dark_lime_wave.png",
+        "type": "raster", "format": "PNG", "transparent": false,
+        "currentDims": "252x75", "targetDims": "1200x150", "aspect": "very wide strip",
+        "displayIn": "Team section (Meet your AI Growth Team) dark backdrop behind the robot_celebrating image",
+        "animation": "horizontal slide of the wave; prefer CSS/SVG for a smooth loop",
+        "prompt": "A wide horizontal decorative wave strip on a deep ink #10130C background, one smooth lime green #C6F432 wave flowing across with a subtle orange highlight line, clean modern, seamless horizontally, no text",
+        "negativePrompt": "text, watermark, photorealism, hard edges, noise",
+        "note": "Prefer the CSS/SVG recipe in 'backgrounds' for an animatable seamless wave; this image is a static fallback."
+      },
+      {
+        "id": "robot_celebrating",
+        "category": "mascot",
+        "file": "apps/web/public/assets/images/robot_celebrating.png",
+        "type": "raster", "format": "PNG", "transparent": true,
+        "currentDims": "185x142", "targetDims": "600x450", "aspect": "4:3",
+        "displayIn": "Team section, mascot celebrating on the dark wave backdrop",
+        "animation": "celebrating loop (arms up, confetti/sparkle); subtle bounce",
+        "prompt": "The same friendly robot mascot in a happy celebrating pose, arms up, green glowing eyes, small lime W on chest, a few lime and orange sparkle/confetti accents, isolated on a deep ink #10130C background, 3D-ish soft rendering, clean flat finish, consistent character",
+        "negativePrompt": "text, watermark, photorealism, different robot, harsh shadows"
+      }
+    ],
+
+    "priority1_optional": [
+      {
+        "id": "robot_pointing", "category": "mascot",
+        "file": "apps/web/public/assets/images/robot_pointing.png",
+        "targetDims": "600x450", "transparent": true, "currentDims": "180x142",
+        "prompt": "The same friendly robot mascot pointing with one arm to the right, friendly expression, green glowing eyes, lime W on chest, on a deep ink #10130C background, consistent character, clean flat-3D finish",
+        "use": "Point at a feature/CTA from a section"
+      },
+      {
+        "id": "robot_thinking", "category": "mascot",
+        "file": "apps/web/public/assets/images/robot_thinking.png",
+        "targetDims": "600x450", "transparent": true, "currentDims": "185x142",
+        "prompt": "The same friendly robot mascot in a thinking pose with a hand on its chin and a small thought bubble with a question sparkle, green glowing eyes, lime W on chest, on a deep ink #10130C background, consistent character, clean flat-3D finish",
+        "use": "Insights/analysis section"
+      },
+      {
+        "id": "robot_workspace", "category": "mascot",
+        "file": "apps/web/public/assets/images/robot_workspace.png",
+        "targetDims": "600x450", "transparent": true, "currentDims": "185x142",
+        "prompt": "The same friendly robot mascot working at a small desk with a floating dashboard screen, focused expression, green glowing eyes, lime W on chest, on a deep ink #10130C background, consistent character, clean flat-3D finish",
+        "use": "Workspace/agents section"
+      },
+      {
+        "id": "benefit_workspace_card", "category": "card",
+        "file": "apps/web/public/assets/images/benefit_workspace_card.png",
+        "targetDims": "512x400", "transparent": false, "currentDims": "175x85",
+        "prompt": "Small clean card illustration for All-in-One Workspace, a unified dashboard tile with linked modules, lime green and cream palette, soft rounded shapes, subtle 2.5D, no readable text, consistent SaaS style",
+        "use": "Why / benefit card"
+      },
+      {
+        "id": "benefit_ai_agents_card", "category": "card",
+        "file": "apps/web/public/assets/images/benefit_ai_agents_card.png",
+        "targetDims": "512x400", "transparent": false, "currentDims": "175x85",
+        "prompt": "Small clean card illustration for Specialized AI Agents, three small friendly robot agent tiles each with a distinct tool icon, lime green and cream palette, soft rounded shapes, subtle 2.5D, no readable text, consistent SaaS style",
+        "use": "Why / benefit card"
+      },
+      {
+        "id": "benefit_recommendations_card", "category": "card",
+        "file": "apps/web/public/assets/images/benefit_recommendations_card.png",
+        "targetDims": "512x400", "transparent": false, "currentDims": "180x85",
+        "prompt": "Small clean card illustration for Actionable Recommendations, a short ranked list with a target icon and an up arrow, lime green and cream palette, soft rounded shapes, subtle 2.5D, no readable text, consistent SaaS style",
+        "use": "Why / benefit card"
+      },
+      {
+        "id": "benefit_insights_action_card", "category": "card",
+        "file": "apps/web/public/assets/images/benefit_insights_action_card.png",
+        "targetDims": "512x400", "transparent": false, "currentDims": "175x78",
+        "prompt": "Small clean card illustration for From Insights to Action, a funnel from a chart into a megaphone, lime green and cream palette, soft rounded shapes, subtle 2.5D, no readable text, consistent SaaS style",
+        "use": "Why / benefit card"
+      },
+      {
+        "id": "benefit_transparency_card", "category": "card",
+        "file": "apps/web/public/assets/images/benefit_transparency_card.png",
+        "targetDims": "512x400", "transparent": false, "currentDims": "175x78",
+        "prompt": "Small clean card illustration for Full Transparency, a document with a magnifying glass and a checkmark showing a source, lime green and cream palette, soft rounded shapes, subtle 2.5D, no readable text, consistent SaaS style",
+        "use": "Why / benefit card"
+      },
+      {
+        "id": "benefit_every_business_card", "category": "card",
+        "file": "apps/web/public/assets/images/benefit_every_business_card.png",
+        "targetDims": "512x400", "transparent": false, "currentDims": "180x78",
+        "prompt": "Small clean card illustration for Built for Every Business, a storefront tile with a globe and small industry badges, lime green and cream palette, soft rounded shapes, subtle 2.5D, no readable text, consistent SaaS style",
+        "use": "Why / benefit card"
+      },
+      {
+        "id": "business_health_score_visual", "category": "visual",
+        "file": "apps/web/public/assets/images/business_health_score_visual.png",
+        "targetDims": "512x480", "transparent": true, "currentDims": "175x165",
+        "prompt": "A clean circular gauge showing a business health score near 78 of 100, mostly lime green with a small orange segment, minimal, soft rounded, on a transparent background, subtle 2.5D, no readable numbers except the big score, consistent SaaS style",
+        "use": "Reports / performance section gauge"
+      },
+      {
+        "id": "growth_analytics_chart", "category": "visual",
+        "file": "apps/web/public/assets/images/growth_analytics_chart.png",
+        "targetDims": "600x460", "transparent": true, "currentDims": "215x165",
+        "prompt": "A clean analytics line chart trending upward with small area fill, lime green line on a soft cream card, minimal axis marks, subtle 2.5D, no readable text, consistent SaaS style, transparent background",
+        "use": "Reports section chart"
+      },
+      {
+        "id": "review_sentiment_card", "category": "visual",
+        "file": "apps/web/public/assets/images/review_sentiment_card.png",
+        "targetDims": "512x300", "transparent": false, "currentDims": "235x120",
+        "prompt": "A clean review-sentiment card with a row of stars and small positive/neutral/critical bars, lime green and orange accents on a cream card, soft rounded shapes, subtle 2.5D, no readable text, consistent SaaS style",
+        "use": "Reviews & Marketing section"
+      },
+      {
+        "id": "ai_department_org_chart", "category": "visual",
+        "file": "apps/web/public/assets/images/ai_department_org_chart.png",
+        "targetDims": "900x300", "transparent": false, "currentDims": "560x180",
+        "prompt": "A clean horizontal org-chart of six AI agent departments, each a rounded node with a simple icon (research, local visibility, reviews, content, operations, growth), connected by soft lines to a central lime hub, cream background, subtle 2.5D, no readable text, consistent SaaS style",
+        "use": "AI Workforce section"
+      },
+      {
+        "id": "pricing_starter_card", "category": "pricing",
+        "file": "apps/web/public/assets/images/pricing_starter_card.png",
+        "targetDims": "512x470", "transparent": false, "currentDims": "230x205",
+        "prompt": "A clean Starter pricing card, cream card with a lime header, a subtle rocket icon and a few check rows, soft rounded shapes, subtle 2.5D, no readable text, consistent SaaS style",
+        "use": "Pricing Starter"
+      },
+      {
+        "id": "pricing_growth_card", "category": "pricing",
+        "file": "apps/web/public/assets/images/pricing_growth_card.png",
+        "targetDims": "512x470", "transparent": false, "currentDims": "227x205",
+        "prompt": "A highlighted Growth pricing card, lime green card with a Most-Popular badge, an upward growth icon and more check rows, soft rounded shapes, subtle 2.5D, slightly elevated, no readable text, consistent SaaS style",
+        "use": "Pricing Growth (Most Popular)"
+      },
+      {
+        "id": "pricing_pro_card", "category": "pricing",
+        "file": "apps/web/public/assets/images/pricing_pro_card.png",
+        "targetDims": "512x470", "transparent": false, "currentDims": "227x205",
+        "prompt": "A clean Pro pricing card, cream card with a multi-location map-pin icon and premium check rows, soft rounded shapes, subtle 2.5D, no readable text, consistent SaaS style",
+        "use": "Pricing Pro"
+      },
+      {
+        "id": "hero_growth_dashboard_visual", "category": "visual",
+        "file": "apps/web/public/assets/images/hero_growth_dashboard_visual.png",
+        "targetDims": "700x540", "transparent": true, "currentDims": "345x272",
+        "prompt": "A clean Your Business Growth dashboard card, a health bar, a stars row, a small competitor counter and a growth plan chip, lime green and cream palette, soft rounded shapes, subtle 2.5D, no readable text, consistent SaaS style, transparent background",
+        "use": "Hero alternative visual (current hero uses a coded card instead)"
+      }
+    ]
+  },
+
+  "backgrounds": {
+    "note": "Decorative layers. These are BETTER as CSS/SVG so they animate in code. The existing landing.css already does dots via radial-gradient. Use these recipes; keep the PNGs only as static fallbacks.",
+    "items": [
+      {
+        "id": "hero_lime_orange_abstract_shape",
+        "recommended": "css",
+        "css": ".hero-shape{position:absolute;inset:0;overflow:hidden}\n.hero-shape::before{content:'';position:absolute;right:-6%;top:-12%;width:62%;height:125%;background:radial-gradient(closest-side, rgba(198,244,50,.55), transparent 70%),radial-gradient(closest-side, rgba(255,122,26,.38), transparent 70%);filter:blur(10px);mix-blend-mode:multiply;animation:heroDrift 16s ease-in-out infinite}\n@keyframes heroDrift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-3%,4%) scale(1.05)}}",
+        "imagePrompt": "See images.hero_lime_orange_abstract_shape for a static PNG fallback."
+      },
+      {
+        "id": "background_dark_lime_wave",
+        "recommended": "svg",
+        "svg": "<div class='ink-wave' aria-hidden></div>\n.ink-wave{position:absolute;inset:0;overflow:hidden;background:#10130C}\n.ink-wave::before{content:'';position:absolute;bottom:-40px;left:0;width:200%;height:160px;background:url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 160' preserveAspectRatio='none'><path d='M0 80 C 240 10 480 150 720 80 C 960 10 1200 150 1440 80 L1440 160 L0 160 Z' fill='%23C6F432'/></svg>\") center/1440px 160px repeat-x;animation:waveSlide 18s linear infinite}\n.ink-wave::after{content:'';position:absolute;bottom:-40px;left:0;width:200%;height:160px;background:url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 160' preserveAspectRatio='none'><path d='M0 100 C 240 50 480 130 720 100 C 960 50 1200 130 1440 100 L1440 160 L0 160 Z' fill='%23FF7A1A' opacity='.5'/></svg>\") center/1440px 160px repeat-x;animation:waveSlide 26s linear infinite reverse}\n@keyframes waveSlide{to{transform:translateX(-1440px)}}",
+        "imagePrompt": "See images.background_dark_lime_wave for a static PNG fallback."
+      },
+      {
+        "id": "background_dot_pattern",
+        "recommended": "css",
+        "css": ".dots{background-image:radial-gradient(rgba(17,19,14,.08) 1px, transparent 1px);background-size:16px 16px}",
+        "note": "Already in landing.css; keep as CSS, no image needed."
+      },
+      {
+        "id": "background_light_lime_wave",
+        "recommended": "css",
+        "css": ".light-lime-wave{background:radial-gradient(120% 120% at 80% 0%, rgba(198,244,50,.35), transparent 60%), #F7F8F2}",
+        "imagePrompt": "Optional: a soft lime wave on cream, seamless, no text."
+      },
+      {
+        "id": "background_orange_lime_accent",
+        "recommended": "css",
+        "css": ".orange-lime-accent{background:radial-gradient(90% 120% at 10% 100%, rgba(255,122,26,.18), transparent 60%), radial-gradient(80% 80% at 100% 0%, rgba(198,244,50,.28), transparent 60%), #F7F8F2}",
+        "imagePrompt": "Optional: subtle orange+lime corner accents on cream, seamless, no text."
+      }
+    ]
+  },
+
+  "logos": [
+    {
+      "id": "logo_primary",
+      "code": "Wordmark (light-bg variant)",
+      "usedFor": "Header, footer, favicon",
+      "note": "Already inlined as the Wordmark component in icons.tsx (W in a lime tile + wordmark). Recolor via the 'dark' flag. No image gen needed.",
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50' aria-hidden><rect x='0' y='5' width='50' height='50' rx='13' fill='#C6F432'/><path d='M11 18l5 25h7l4-14 4 14h7l5-25h-8l-2 13-4-13h-5l-4 13-2-13z' fill='#10130C'/></svg>"
+    },
+    {
+      "id": "logo_light",
+      "code": "Wordmark (dark-bg variant)",
+      "usedFor": "Dark sections / footer on ink",
+      "note": "Same W tile; set the wordmark text color to #FFFFFF and tile to #C6F432 on dark backgrounds.",
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50' aria-hidden><rect x='0' y='5' width='50' height='50' rx='13' fill='#C6F432'/><path d='M11 18l5 25h7l4-14 4 14h7l5-25h-8l-2 13-4-13h-5l-4 13-2-13z' fill='#10130C'/></svg>"
+    },
+    {
+      "id": "favicon",
+      "code": "Favicon (W tile)",
+      "usedFor": "Browser tab",
+      "note": "Use the W-tile SVG as an SVG favicon; or export a 512x512 PNG. No text prompt needed."
+    }
+  ],
+
+  "icons": {
+    "note": "All are stroke-based currentColor SVGs (stroke-width 1.9, round caps/joins, viewBox 0 0 24 24) except the W mark (viewBox 0 0 50 50). Recolor by CSS color. 'file' is the existing master in public/assets/icons; 'code' is the React export in icons.tsx. Paste the 'svg' string to recreate from scratch.",
+    "items": [
+      { "id": "paw", "code": "PawIcon", "file": "icons/paw.svg", "usedFor": "Pet Care & Grooming",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"16\" rx=\"6\" ry=\"5\"/><ellipse cx=\"5\" cy=\"9\" rx=\"2\" ry=\"3\"/><ellipse cx=\"10\" cy=\"6\" rx=\"2\" ry=\"3\"/><ellipse cx=\"16\" cy=\"6\" rx=\"2\" ry=\"3\"/><ellipse cx=\"20\" cy=\"9\" rx=\"2\" ry=\"3\"/></svg>" },
+      { "id": "star", "code": "StarIcon", "file": "icons/star.svg", "usedFor": "Reviews / ratings",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z\"/></svg>" },
+      { "id": "chart", "code": "ChartIcon", "file": "icons/chart.svg", "usedFor": "Performance & Growth / analytics",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/></svg>" },
+      { "id": "search", "code": "SearchIcon", "file": "icons/search.svg", "usedFor": "Research & Insights / SEO",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m16 16 5 5\"/></svg>" },
+      { "id": "megaphone", "code": "MegaphoneIcon", "file": "icons/megaphone.svg", "usedFor": "Content & Marketing",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m3 11 18-7v16L3 13v-2Z\"/><path d=\"m7 14 2 7h4l-2-6M21 10h2M21 14h2\"/></svg>" },
+      { "id": "target", "code": "TargetIcon", "file": "icons/target.svg", "usedFor": "Actionable Recommendations (also 'bot' fallback)",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/><path d=\"m16 8 5-5\"/></svg>" },
+      { "id": "globe", "code": "GlobeIcon", "file": "icons/globe.svg", "usedFor": "Global & Multi-Industry / Connect step",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18\"/></svg>" },
+      { "id": "layers", "code": "LayersIcon", "file": "icons/layers.svg", "usedFor": "All-in-One Workspace / Built for All",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 3 9 5-9 5-9-5 9-5Z\"/><path d=\"m3 12 9 5 9-5M3 16l9 5 9-5\"/></svg>" },
+      { "id": "shield-check", "code": "ShieldCheckIcon", "file": "icons/shield-check.svg", "usedFor": "Full Transparency / No credit card",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z\"/><path d=\"m8 12 3 3 5-6\"/></svg>" },
+      { "id": "check", "code": "CheckIcon", "file": "icons/check.svg", "usedFor": "Quick & easy setup / list ticks",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 12 4 4L19 6\"/></svg>" },
+      { "id": "chevron-right", "code": "ChevronRightIcon", "file": "icons/chevron-right.svg", "usedFor": "Buttons / arrows",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg>" },
+      { "id": "chevron-left", "code": "ChevronLeftIcon", "file": "icons/chevron-left.svg", "usedFor": "Carousel prev",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m15 18-6-6 6-6\"/></svg>" },
+      { "id": "menu", "code": "MenuIcon", "file": "icons/menu.svg", "usedFor": "Mobile nav",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 6h16M4 12h16M4 18h16\"/></svg>" },
+      { "id": "user", "code": "UserIcon", "file": "icons/user.svg", "usedFor": "Account / profile",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/></svg>" },
+      { "id": "message", "code": "MessageCircleIcon", "file": "icons/message-circle.svg", "usedFor": "Reviews & CX / chat",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 11.5a8.5 8.5 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.9-4A8.5 8.5 0 1 1 21 11.5Z\"/></svg>" },
+      { "id": "calendar", "code": "CalendarIcon", "file": "icons/calendar.svg", "usedFor": "Scheduling",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M16 3v4M8 3v4M3 10h18\"/></svg>" },
+      { "id": "settings", "code": "SettingsIcon", "file": "icons/settings.svg", "usedFor": "Operations & Automation",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a8 8 0 0 0 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 0 0 2Z\"/></svg>" },
+      { "id": "storefront", "code": "StorefrontIcon", "file": "icons/storefront.svg", "usedFor": "Local business / Built for Every Business",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 10h18l-2-7H5l-2 7Z\"/><path d=\"M5 10v11h14V10M9 21v-6h6v6M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0\"/></svg>" },
+      { "id": "trophy", "code": "TrophyIcon", "file": "icons/trophy.svg", "usedFor": "Competitors / winning",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z\"/><path d=\"M7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4\"/></svg>" },
+      { "id": "play", "code": "PlayIcon", "file": "icons/play.svg", "usedFor": "Video CTA",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m8 5 12 7-12 7V5Z\"/></svg>" }
+    ]
+  }
+}

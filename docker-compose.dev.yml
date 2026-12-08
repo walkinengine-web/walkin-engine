@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: walkin
+      # P0 secret hygiene: password is never hardcoded. Set POSTGRES_PASSWORD in
+      # the repo .env (docker-compose substitutes .env automatically) or in your shell;
+      # the :? form fails fast with the message if it is missing.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set (repo .env or shell) - no hardcoded default (P0 secret hygiene)}
+      POSTGRES_DB: walkin_engine_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U walkin"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - walkin-dev
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:?REDIS_PASSWORD must be set (repo .env or shell) - no hardcoded default (P0 secret hygiene)}", "--maxmemory", "256mb"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_dev_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - walkin-dev
+
+volumes:
+  postgres_dev_data:
+    driver: local
+  redis_dev_data:
+    driver: local
+
+networks:
+  walkin-dev:
+    driver: bridge

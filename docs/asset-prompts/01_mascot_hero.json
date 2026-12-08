@@ -1,0 +1,12 @@
+{
+  "id": "mascot_hero",
+  "section": "05 Hero",
+  "title": "Robot mascot holding a laptop",
+  "format": "PNG",
+  "size": "1024x1152",
+  "transparent": true,
+  "saveTo": "apps/web/public/assets/images/hero_robot_mascot.png",
+  "animation": "gentle vertical float loop; eyes blink; laptop screen glow; halo pulse behind",
+  "codeAlternative": "Optional: I can hand-build this as an animated inline SVG instead (no ChatGPT needed). Say 'do the mascot SVG' and I'll swap it into hero.tsx.",
+  "copyPaste": "A friendly cartoon robot mascot, rounded light-gray/white body, big soft glowing green round eyes, a small friendly smile, short stubby arms, a lime-green letter W logo on its chest, holding a small open laptop in its front paws, the laptop screen showing a simple upward growth chart. Clean modern SaaS flat illustration with subtle 2.5D depth, soft rounded geometry, palette of off-white #F7F8F2 + lime green #C6F432 + warm orange #FF7A1A + ink #10130C, soft gentle drop shadow, isolated character on a fully transparent background, high resolution. No text, no watermark, no harsh black outlines, no clutter."
+}

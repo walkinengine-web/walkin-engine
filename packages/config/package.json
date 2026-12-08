@@ -1,0 +1,16 @@
+{
+  "name": "@walkin/config",
+  "version": "1.0.0",
+  "description": "WalkIn Engine shared configuration",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "ind_retail",
+  "section": "07 Industries",
+  "title": "Retail Stores",
+  "format": "JPG/PNG",
+  "size": "800x600",
+  "transparent": false,
+  "saveTo": "apps/web/public/assets/images/industry_retail.png",
+  "animation": "card fade/scale-in on scroll; image zoom on hover",
+  "copyPaste": "A bright, friendly, clean photograph of a small boutique retail storefront, a shop window with neat product shelves inside, welcoming daylight, landscape 4:3 crop, sharp and professional. No text, no watermark, no visible brand logos, no harsh shadows."
+}

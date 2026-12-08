@@ -1,0 +1,11 @@
+{
+  "id": "ind_restaurants",
+  "section": "07 Industries",
+  "title": "Restaurants & Cafes",
+  "format": "JPG/PNG",
+  "size": "800x600",
+  "transparent": false,
+  "saveTo": "apps/web/public/assets/images/industry_restaurants.png",
+  "animation": "card fade/scale-in on scroll; image zoom on hover",
+  "copyPaste": "A bright, friendly, clean photograph of a cozy cafe and restaurant, a neat wooden table with a coffee cup, a small pastry and a menu card, warm inviting light, landscape 4:3 crop, sharp and professional. No text, no watermark, no visible brand logos, no harsh shadows."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "mascot_celebrating",
+  "section": "05 AI Growth Team / CTA",
+  "title": "Robot celebrating",
+  "format": "PNG",
+  "size": "800x800",
+  "transparent": true,
+  "saveTo": "apps/web/public/assets/images/robot_celebrating.png",
+  "animation": "arms-up loop + lime/orange confetti + subtle bounce",
+  "copyPaste": "The same friendly cartoon robot mascot, rounded light-gray/white body, big soft glowing green round eyes, a small friendly smile, a lime-green letter W logo on its chest, in a happy celebrating pose with both stubby arms raised, with a few small lime-green and warm orange confetti and sparkle accents floating around it. Clean modern SaaS flat illustration with subtle 2.5D depth, soft rounded geometry, soft gentle drop shadow, isolated on a fully transparent background, high resolution, consistent with the same robot character. No text, no watermark, no harsh black outlines, no clutter."
+}

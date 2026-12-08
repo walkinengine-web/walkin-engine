@@ -1,0 +1,11 @@
+{
+  "id": "ind_professional",
+  "section": "07 Industries",
+  "title": "Professional Services",
+  "format": "JPG/PNG",
+  "size": "800x600",
+  "transparent": false,
+  "saveTo": "apps/web/public/assets/images/industry_professional_services.png",
+  "animation": "card fade/scale-in on scroll; image zoom on hover",
+  "copyPaste": "A bright, friendly, clean photograph of a modern professional office desk with a laptop, a notebook and a subtle plant, organized and clean, landscape 4:3 crop, sharp and professional. No text, no watermark, no visible faces, no harsh shadows."
+}

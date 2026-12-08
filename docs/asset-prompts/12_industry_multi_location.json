@@ -1,0 +1,11 @@
+{
+  "id": "ind_multi_location",
+  "section": "07 Industries (extra)",
+  "title": "Multi-Location",
+  "format": "JPG/PNG",
+  "size": "800x600",
+  "transparent": false,
+  "saveTo": "apps/web/public/assets/images/industry_multi_location.png",
+  "animation": "card fade/scale-in on scroll; image zoom on hover",
+  "copyPaste": "A bright, friendly, clean photograph of a row of connected storefronts along a street, suggesting multiple business locations, modern and clean, landscape 4:3 crop, sharp and professional. No text, no watermark, no visible brand logos, no harsh shadows."
+}

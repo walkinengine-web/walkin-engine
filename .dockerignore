@@ -1,0 +1,19 @@
+# Dockerignore
+node_modules
+npm-debug.log
+.git
+.gitignore
+README.md
+.env
+.env.*.local
+.env.*
+*.log
+dist
+build
+coverage
+.nyc_output
+.wrangler
+*.db
+*.sqlite
+prisma/migrations/*.sql
+!prisma/migrations/migration_lock.toml

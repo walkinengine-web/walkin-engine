@@ -1,0 +1,147 @@
+{
+  "meta": {
+    "project": "WalkIn Engine - Home page (fully-animated rebuild) - ChatGPT generation sheet",
+    "howToUse": [
+      "1) For each asset, copy its 'prompt' field straight into ChatGPT (image generation). Ask for the 'format' at the 'size'.",
+      "2) Save the returned image using the 'id' as the filename, PNG for anything that needs transparency, and drop it into the 'saveTo' path.",
+      "3) Tell me which ids are ready (or just paste the images in) and I will wire them into the landing code + add the animations.",
+      "4) Icons: I already have crisp SVG code in the repo (recommended for the build - crisp + recolorable + animatable). The 'imagePrompt' here is only if you specifically want a raster icon instead. See 'icons.recommended'."
+    ],
+    "colors": { "offWhite": "#F7F8F2", "lime": "#C6F432", "limeText": "#8FD400", "orange": "#FF7A1A", "ink": "#10130C" },
+    "stylePhrase": "clean modern SaaS marketing illustration, flat with subtle 2.5D depth, soft rounded geometry, palette of off-white #F7F8F2 + lime green #C6F432 + warm orange #FF7A1A + ink #10130C, soft gentle shadow, no text, no watermark, high resolution, consistent across the whole set",
+    "mascotSpec": "one consistent friendly cartoon robot, rounded light-gray/white body, big soft glowing green round eyes, small friendly smile, short stubby arms, a lime-green letter W logo on its chest, soft drop shadow",
+    "negativeAll": "watermark, readable text, photorealism unless stated, harsh black outlines, muddy colors, clutter, inconsistent robot design, low resolution"
+  },
+
+  "plan": {
+    "why": "ChatGPT/DALL-E makes ~1 image per prompt and can't do 40 in one shot. So: (1) everything in buildInCode I make in CODE instead of images (crisper + animatable + no regeneration), and (2) the real images are split into small ChatGPT batches. You only generate the chatgptBatches.",
+    "buildInCode": {
+      "note": "DO NOT generate these. I will build them as code in the repo. Listed so you can skip them.",
+      "items": [
+        "logo_w_tile + favicon (Wordmark is already SVG code in icons.tsx)",
+        "all 22 icons (crisp SVG, recolor + animate via CSS)",
+        "bg_hero_mesh, bg_ink_wave, bg_light_lime_wave, bg_orange_lime_accent (CSS/SVG, animatable)",
+        "hero growth dashboard card (already coded in hero.tsx)",
+        "comp_comparison, comp_performance, rev_summary, rev_stack, rep_health, rep_analytics, rep_findings (coded cards)",
+        "price_starter, price_growth, price_pro (coded pricing cards)",
+        "wf_agent_tiles (coded icon chips)"
+      ]
+    },
+    "chatgptBatches": [
+      { "batch": 1, "label": "Mascots (2 prompts)", "ids": ["mascot_hero", "mascot_celebrating"], "note": "Do these 2 first. Same character spec each time. Skip the other 3 mascots for now." },
+      { "batch": 2, "label": "Industries A (5 prompts)", "ids": ["ind_salons", "ind_restaurants", "ind_clinics", "ind_retail", "ind_pet"] },
+      { "batch": 3, "label": "Industries B (5 prompts)", "ids": ["ind_fitness", "ind_home", "ind_professional", "ind_agencies", "ind_multi_location"] },
+      { "batch": 4, "label": "One-offs (2 prompts)", "ids": ["onboarding_gift", "cta_video_banner"] }
+    ],
+    "optionalLater": { "label": "Extra mascot poses (3, only if a section wants them)", "ids": ["mascot_team", "mascot_pointing", "mascot_thinking"] },
+    "requiredNow": 14,
+    "prompt": "Work batch by batch, one ChatGPT session per batch. After each batch, drop the files into apps/web/public/assets/images/ (name = id) and tell me the ids are done. I will wire + animate them."
+  },
+
+  "assets": {
+
+    "logos": [
+      { "id": "logo_w_tile", "section": "Header + Footer + Favicon", "title": "The W logo (lime tile)", "format": "PNG", "transparent": true, "size": "512x512", "saveTo": "apps/web/public/assets/images/logo_w_tile.png", "animation": "on hover the W does a tiny rotate/wiggle", "prompt": "A bold letter W logo on a rounded-square lime green #C6F432 tile, the W in dark ink #10130C, minimal, flat, rounded corners, clean vector style, centered, transparent background, no other elements, high resolution" },
+      { "id": "favicon", "section": "Browser tab", "title": "Favicon (W tile)", "format": "PNG", "transparent": false, "size": "100x100", "saveTo": "apps/web/public/assets/images/favicon.png", "prompt": "A single letter W on a rounded-square lime green #C6F432 background, ink W, minimal flat favicon, centered, no other elements" }
+    ],
+
+    "mascots": [
+      { "id": "mascot_hero", "section": "05 Hero", "title": "Robot mascot holding a laptop", "format": "PNG", "transparent": true, "size": "1024x1152", "saveTo": "apps/web/public/assets/images/hero_robot_mascot.png", "animation": "gentle vertical float loop; eyes blink; laptop screen glows; halo pulse behind", "prompt": "A friendly cartoon robot mascot (rounded light-gray/white body, big soft glowing green round eyes, small smile, short arms, a lime-green letter W on its chest) holding a small open laptop in its front paws, the laptop screen showing a simple upward growth chart, soft drop shadow, clean modern SaaS flat illustration with subtle 2.5D depth, off-white #F7F8F2 and lime #C6F432 and orange #FF7A1A accents, transparent background, high resolution, isolated character, no text" },
+      { "id": "mascot_team", "section": "05 AI Growth Team", "title": "Robot as Chief Growth Officer (laptop)", "format": "PNG", "transparent": true, "size": "1024x1024", "saveTo": "apps/web/public/assets/images/robot_workspace.png", "animation": "typing/motion on the laptop; subtle idle bob", "prompt": "The same friendly cartoon robot mascot (rounded light-gray/white body, glowing green eyes, lime W on chest) working at a small floating laptop/desk, focused friendly expression, soft drop shadow, clean modern SaaS flat illustration with subtle 2.5D depth, off-white + lime + orange accents, transparent background, high resolution, isolated, no text, consistent character" },
+      { "id": "mascot_celebrating", "section": "05 AI Growth Team / CTA", "title": "Robot celebrating", "format": "PNG", "transparent": true, "size": "800x800", "saveTo": "apps/web/public/assets/images/robot_celebrating.png", "animation": "arms-up loop + lime/orange confetti + bounce", "prompt": "The same friendly cartoon robot mascot in a happy celebrating pose, both arms up, glowing green eyes, lime W on chest, a few small lime and orange confetti and sparkles around it, soft drop shadow, clean modern SaaS flat illustration, subtle 2.5D depth, transparent background, high resolution, consistent character, no text" },
+      { "id": "mascot_pointing", "section": "Point-at-feature helper", "title": "Robot pointing right", "format": "PNG", "transparent": true, "size": "800x800", "saveTo": "apps/web/public/assets/images/robot_pointing.png", "animation": "arm points in sync with an arrow/CTA", "prompt": "The same friendly cartoon robot mascot pointing with one arm to the right, friendly expression, glowing green eyes, lime W on chest, soft drop shadow, clean modern SaaS flat illustration, subtle 2.5D depth, transparent background, high resolution, consistent character, no text" },
+      { "id": "mascot_thinking", "section": "Insights/analysis helper", "title": "Robot thinking", "format": "PNG", "transparent": true, "size": "800x800", "saveTo": "apps/web/public/assets/images/robot_thinking.png", "animation": "thought-bubble dots loop", "prompt": "The same friendly cartoon robot mascot in a thinking pose, one arm near its head and a small thought bubble with a tiny question-mark sparkle, glowing green eyes, lime W on chest, soft drop shadow, clean modern SaaS flat illustration, subtle 2.5D depth, transparent background, high resolution, consistent character, no text" }
+    ],
+
+    "backgrounds": [
+      { "id": "bg_hero_mesh", "section": "05 Hero backdrop", "title": "Lime + orange abstract shape", "format": "PNG", "transparent": true, "size": "900x1000", "saveTo": "apps/web/public/assets/images/hero_lime_orange_abstract_shape.png", "recommended": "css", "animation": "slow drift/scale 14s loop or scroll parallax", "note": "Prefer the CSS/SVG recipe so it animates; this PNG is the static fallback.", "prompt": "An abstract soft gradient-mesh backdrop shape, smooth blended organic blobs of lime green #C6F432 and warm orange #FF7A1A over a transparent off-white field, soft airbrushed edges, subtle rounded geometric forms, clean modern SaaS aesthetic, no text, no hard edges, transparent background, high resolution" },
+      { "id": "bg_ink_wave", "section": "05 Team (dark) backdrop", "title": "Ink wave strip", "format": "PNG", "transparent": false, "size": "1600x300", "saveTo": "apps/web/public/assets/images/background_dark_lime_wave.png", "recommended": "svg", "animation": "seamless horizontal slide loop", "note": "Prefer the CSS/SVG wave; PNG is fallback.", "prompt": "A wide horizontal decorative wave strip on a deep ink #10130C background, one smooth lime green #C6F432 wave flowing across with a subtle warm orange #FF7A1A highlight line, clean modern, horizontally seamless, no text, high resolution" },
+      { "id": "bg_light_lime_wave", "section": "Section dividers", "title": "Light lime wave", "format": "PNG", "transparent": false, "size": "1600x300", "saveTo": "apps/web/public/assets/images/background_light_lime_wave.png", "prompt": "A soft lime green #C6F432 gentle wave on a cream off-white #F7F8F2 background, very subtle, clean, horizontally seamless, no text, high resolution" },
+      { "id": "bg_orange_lime_accent", "section": "Section dividers", "title": "Orange + lime corner accents", "format": "PNG", "transparent": false, "size": "1600x300", "saveTo": "apps/web/public/assets/images/background_orange_lime_accent.png", "prompt": "Subtle warm orange #FF7A1A and lime #C6F432 corner accent glows on a cream off-white background, very light and clean, horizontally seamless, no text, high resolution" }
+    ],
+
+    "industries": {
+      "note": "The map shows these as bright real-world thumbnails (people/subjects). Default below = clean bright photo-style. If you want them to match the flat-illustration site instead, tell me and I'll swap the word 'photograph' for 'clean modern flat illustration' in each.",
+      "items": [
+        { "id": "ind_salons", "section": "07 Industries", "title": "Salons & Spas", "format": "JPG/PNG", "size": "800x600", "saveTo": "apps/web/public/assets/images/industry_salons.png", "animation": "card fade/scale-in on scroll; image zoom on hover", "prompt": "A bright friendly clean photograph of a modern luxury salon and spa interior, a stylist mirror station with chairs and a soft plant, warm welcoming light, landscape crop, no text, no watermark, high resolution" },
+        { "id": "ind_restaurants", "section": "07 Industries", "title": "Restaurants & Cafes", "format": "JPG/PNG", "size": "800x600", "saveTo": "apps/web/public/assets/images/industry_restaurants.png", "prompt": "A bright friendly clean photograph of a cozy cafe and restaurant, a neat table with a cup and a pastry and a menu board, warm light, landscape crop, no text, no watermark, high resolution" },
+        { "id": "ind_clinics", "section": "07 Industries", "title": "Clinics & Healthcare", "format": "JPG/PNG", "size": "800x600", "saveTo": "apps/web/public/assets/images/industry_clinics.png", "prompt": "A bright friendly clean photograph of a modern medical clinic reception or consultation room, clean and calm, soft natural light, landscape crop, no text, no watermark, high resolution" },
+        { "id": "ind_retail", "section": "07 Industries", "title": "Retail Stores", "format": "JPG/PNG", "size": "800x600", "saveTo": "apps/web/public/assets/images/industry_retail.png", "prompt": "A bright friendly clean photograph of a small boutique retail storefront with products on shelves and a shop window, welcoming light, landscape crop, no text, no watermark, high resolution" },
+        { "id": "ind_pet", "section": "07 Industries", "title": "Pet Care & Grooming", "format": "JPG/PNG", "size": "800x600", "saveTo": "apps/web/public/assets/images/industry_pet_care.png", "prompt": "A bright friendly clean photograph of a happy well-groomed dog sitting near a grooming table, warm welcoming light, landscape crop, no text, no watermark, high resolution" },
+        { "id": "ind_fitness", "section": "07 Industries", "title": "Fitness & Gyms", "format": "JPG/PNG", "size": "800x600", "saveTo": "apps/web/public/assets/images/industry_fitness.png", "prompt": "A bright friendly clean photograph of a modern gym interior with dumbbells and equipment, energetic and clean, landscape crop, no text, no watermark, high resolution" },
+        { "id": "ind_home", "section": "07 Industries", "title": "Home Services", "format": "JPG/PNG", "size": "800x600", "saveTo": "apps/web/public/assets/images/industry_home_services.png", "prompt": "A bright friendly clean photograph of a tidy modern home interior with a small toolbox set suggesting home repair and services, welcoming light, landscape crop, no text, no watermark, high resolution" },
+        { "id": "ind_professional", "section": "07 Industries", "title": "Professional Services", "format": "JPG/PNG", "size": "800x600", "saveTo": "apps/web/public/assets/images/industry_professional_services.png", "prompt": "A bright friendly clean photograph of a modern professional office desk with a laptop, a notebook and a subtle plant, clean and organized, landscape crop, no text, no watermark, high resolution" },
+        { "id": "ind_agencies", "section": "07 Industries (extra, shown in map)", "title": "Agencies", "format": "JPG/PNG", "size": "800x600", "saveTo": "apps/web/public/assets/images/industry_agencies.png", "prompt": "A bright friendly clean photograph of a creative agency studio with desks, screens and mood boards, modern and clean, landscape crop, no text, no watermark, high resolution" },
+        { "id": "ind_multi_location", "section": "07 Industries (extra, shown in map)", "title": "Multi-Location", "format": "JPG/PNG", "size": "800x600", "saveTo": "apps/web/public/assets/images/industry_multi_location.png", "prompt": "A bright friendly clean photograph of a row of connected storefronts or a map-style layout showing multiple shop locations, modern, landscape crop, no text, no watermark, high resolution" }
+      ]
+    },
+
+    "competitor": [
+      { "id": "comp_comparison", "section": "08 Competitors", "title": "Competitor comparison card", "format": "PNG", "transparent": true, "size": "800x600", "saveTo": "apps/web/public/assets/images/competitor_comparison_card.png", "animation": "bars fill on reveal; highlight the leader row", "prompt": "A clean comparison dashboard card showing three columns side by side comparing business profiles, each column a rounded card with a small bar and a star row, one column highlighted in lime green #C6F432 as the leader, cream off-white card, soft rounded shapes, subtle 2.5D depth, no readable text, clean modern SaaS style, transparent background, high resolution" },
+      { "id": "comp_performance", "section": "08 Competitors", "title": "Competitor performance mini chart", "format": "PNG", "transparent": true, "size": "800x450", "saveTo": "apps/web/public/assets/images/competitor_performance_card.png", "prompt": "A clean small analytics card with a simple multi-line chart comparing two or three lines (your business in lime green leading), cream card, minimal axis marks, subtle 2.5D depth, no readable text, clean modern SaaS style, transparent background, high resolution" }
+    ],
+
+    "reviews": [
+      { "id": "rev_summary", "section": "09 Reviews & Marketing", "title": "Customer reviews card (4.6 stars)", "format": "PNG", "transparent": true, "size": "800x500", "saveTo": "apps/web/public/assets/images/review_sentiment_card.png", "prompt": "A clean reviews summary card, a row of five stars with 4.6 filled in warm orange #FF7A1A, a large 4.6 number and a small 'reviews' pill, below it three slim bars for positive/neutral/critical, cream off-white card, soft rounded shapes, subtle 2.5D depth, no readable text beyond the number, clean modern SaaS style, transparent background, high resolution" },
+      { "id": "rev_stack", "section": "09 Reviews & Marketing", "title": "Stacked review cards with avatars", "format": "PNG", "transparent": true, "size": "800x500", "saveTo": "apps/web/public/assets/images/review_cards_stack.png", "prompt": "A neat stacked fan of three small review cards, each with a round avatar circle, a short line-row block and a star row, one card highlighted in lime green, cream cards, soft rounded shapes, subtle 2.5D depth, no readable text, clean modern SaaS style, transparent background, high resolution" }
+    ],
+
+    "reports": [
+      { "id": "rep_health", "section": "10 Reports", "title": "Business health gauge (78/100)", "format": "PNG", "transparent": true, "size": "600x600", "saveTo": "apps/web/public/assets/images/business_health_score_visual.png", "animation": "gauge sweep to 78 on reveal", "prompt": "A clean circular gauge showing a business health score of 78 out of 100, mostly lime green #C6F432 with a small warm orange segment, big '78' number, minimal, soft rounded, subtle 2.5D depth, cream card, clean modern SaaS style, transparent background, high resolution" },
+      { "id": "rep_analytics", "section": "10 Reports", "title": "Business performance line chart", "format": "PNG", "transparent": true, "size": "800x500", "saveTo": "apps/web/public/assets/images/growth_analytics_chart.png", "animation": "line draws left-to-right on reveal; three KPI tiles count up", "prompt": "A clean analytics card with three KPI tiles at the top (a big number, a small up-arrow and a lime pill each) and a smooth upward line chart with a soft lime area fill below, cream card, minimal axis marks, subtle 2.5D depth, no readable text beyond the numbers, clean modern SaaS style, transparent background, high resolution" },
+      { "id": "rep_findings", "section": "10 Reports", "title": "Key findings + growth report card", "format": "PNG", "transparent": true, "size": "800x600", "saveTo": "apps/web/public/assets/images/reports_key_findings_card.png", "prompt": "A clean two-part card, a checklist of short lines each with a small check circle, and a compact 'growth report' document with a lime ribbon, cream cards, soft rounded shapes, subtle 2.5D depth, no readable text, clean modern SaaS style, transparent background, high resolution" }
+    ],
+
+    "pricing": [
+      { "id": "price_starter", "section": "11 Pricing", "title": "Starter plan card", "format": "PNG", "transparent": false, "size": "600x700", "saveTo": "apps/web/public/assets/images/pricing_starter_card.png", "prompt": "A clean pricing card for a Starter plan, cream card with a small lime header, a subtle rocket icon and a short list of check rows, soft rounded shapes, subtle 2.5D depth, no readable text, clean modern SaaS style, off-white and lime accents, high resolution" },
+      { "id": "price_growth", "section": "11 Pricing", "title": "Growth plan card (Most Popular)", "format": "PNG", "transparent": false, "size": "600x760", "saveTo": "apps/web/public/assets/images/pricing_growth_card.png", "animation": "card lifts/scales slightly on hover; badge pulses", "prompt": "A highlighted pricing card for a Growth plan, a lime green #C6F432 card with a 'Most Popular' badge, a small upward-growth icon and more check rows, slightly elevated with a soft shadow, soft rounded shapes, subtle 2.5D depth, no readable text, clean modern SaaS style, high resolution" },
+      { "id": "price_pro", "section": "11 Pricing", "title": "Pro plan card", "format": "PNG", "transparent": false, "size": "600x700", "saveTo": "apps/web/public/assets/images/pricing_pro_card.png", "prompt": "A clean pricing card for a Pro plan, cream card with a multi-location map-pin icon and premium check rows, soft rounded shapes, subtle 2.5D depth, no readable text, clean modern SaaS style, off-white and lime accents, high resolution" }
+    ],
+
+    "ctaAndOnboarding": [
+      { "id": "cta_video_banner", "section": "Final CTA", "title": "Platform video banner", "format": "JPG/PNG", "size": "1200x400", "saveTo": "apps/web/public/assets/images/platform_video_banner.png", "animation": "soft parallax; play button pulse on hover", "prompt": "A very wide banner for a product video, a stylized dashboard interface with soft depth of field, small abstract data tiles, lime green and cream palette with an orange accent, a subtle centered circular play motif, clean modern SaaS style, no readable text, no watermark, high resolution" },
+      { "id": "onboarding_gift", "section": "Mobile: Trial Onboarding", "title": "Small gift / reward illustration", "format": "PNG", "transparent": true, "size": "512x512", "saveTo": "apps/web/public/assets/images/onboarding_gift_box.png", "animation": "lid pops open with a sparkle", "prompt": "A cute small wrapped gift box with a lime green ribbon and a lid that can pop open with a small orange sparkle, clean modern SaaS flat illustration, subtle 2.5D depth, soft shadow, transparent background, no text, high resolution" }
+    ],
+
+    "workforce": [
+      { "id": "wf_agent_tiles", "section": "06 AI Workforce", "title": "Agent tile set (optional)", "format": "PNG", "transparent": true, "size": "800x500", "saveTo": "apps/web/public/assets/images/ai_agent_tiles.png", "recommended": "icons", "note": "The map's six agent chips (Research & Insights, Local Visibility, Reviews & CX, Content & Marketing, Operations & Automation, Performance & Growth) reuse the same line icons from 'icons'. This whole tile-set image is optional decoration; the icons are better as code.", "prompt": "A clean row of six small rounded tiles, each with a minimal line icon (a magnifier, a map pin, a star, a megaphone, a gear, a bar chart), lime green accents on cream tiles, subtle 2.5D depth, no readable text, clean modern SaaS style, transparent background, high resolution" }
+    ]
+  },
+
+  "icons": {
+    "recommended": "Use the crisp SVG CODE below for the real build (crisp at any size, recolorable via CSS color, animatable). The 'imagePrompt' is only if you specifically want a raster icon. All line icons are 24x24, 1.9px rounded stroke, single ink color, no fill, transparent background.",
+    "iconTemplate": "A minimal flat line icon, 24x24, single-stroke, 1.9px rounded line, ink #10130C, no fill, transparent background, clean vector, no shading, icon of: ",
+    "items": [
+      { "id": "search", "repo": "SearchIcon / icons/search.svg", "subject": "a magnifying glass" },
+      { "id": "trophy", "repo": "TrophyIcon / icons/trophy.svg", "subject": "a trophy cup" },
+      { "id": "star", "repo": "StarIcon / icons/star.svg", "subject": "a five-point star" },
+      { "id": "megaphone", "repo": "MegaphoneIcon / icons/megaphone.svg", "subject": "a megaphone / loudspeaker" },
+      { "id": "settings", "repo": "SettingsIcon / icons/settings.svg", "subject": "a gear / cog" },
+      { "id": "chart", "repo": "ChartIcon / icons/chart.svg", "subject": "a simple bar chart" },
+      { "id": "layers", "repo": "LayersIcon / icons/layers.svg", "subject": "stacked layers" },
+      { "id": "target", "repo": "TargetIcon / icons/target.svg", "subject": "a target / dartboard with a dart" },
+      { "id": "shield-check", "repo": "ShieldCheckIcon / icons/shield-check.svg", "subject": "a shield with a checkmark" },
+      { "id": "storefront", "repo": "StorefrontIcon / icons/storefront.svg", "subject": "a storefront / shop with an awning" },
+      { "id": "globe", "repo": "GlobeIcon / icons/globe.svg", "subject": "a globe / world" },
+      { "id": "paw", "repo": "PawIcon / icons/paw.svg", "subject": "an animal paw print" },
+      { "id": "user", "repo": "UserIcon / icons/user.svg", "subject": "a person / user head and shoulders" },
+      { "id": "message", "repo": "MessageCircleIcon / icons/message-circle.svg", "subject": "a speech bubble" },
+      { "id": "calendar", "repo": "CalendarIcon / icons/calendar.svg", "subject": "a calendar" },
+      { "id": "check", "repo": "CheckIcon / icons/check.svg", "subject": "a checkmark" },
+      { "id": "chevron-right", "repo": "ChevronRightIcon / icons/chevron-right.svg", "subject": "a right chevron arrow" },
+      { "id": "chevron-left", "repo": "ChevronLeftIcon / icons/chevron-left.svg", "subject": "a left chevron arrow" },
+      { "id": "menu", "repo": "MenuIcon / icons/menu.svg", "subject": "a hamburger menu (three lines)" },
+      { "id": "play", "repo": "PlayIcon / icons/play.svg", "subject": "a play triangle" },
+      { "id": "map-pin", "repo": "NEW - add to icons.tsx", "subject": "a map location pin" },
+      { "id": "bot", "repo": "NEW - add to icons.tsx (replaces 'bot' fallback)", "subject": "a friendly robot face (rounded head with two eyes and an antenna)" }
+    ]
+  },
+
+  "mobileNote": "The right-hand phone mockups (Free Business Checkup 3 steps, mobile hero, Analyzing screen, Growth Report, Trial Onboarding 4 steps) are UI screens, not images - I will build those in code. The only generated art they reuse is the mascot and the onboarding_gift box above.",
+
+  "handBack": {
+    "naming": "Name each file exactly as its 'id'. Keep mascot + logo + icon-style assets as transparent PNG.",
+    "dropFolder": "apps/web/public/assets/images/",
+    "then": "Paste the images here (or just list the ids you finished) and tell me. I will: drop them into the repo, swap the low-res files, wire any new ones into the components, and add the float/reveal/hover animations you asked for."
+  }
+}

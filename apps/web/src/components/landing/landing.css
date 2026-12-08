@@ -1,0 +1,297 @@
+/* WalkIn Engine — marketing landing page.
+   Isolated animations + utilities for the hero / mascot / chart work.
+   Respects prefers-reduced-motion. Does NOT touch the global dashboard theme. */
+
+/* ── Palette tokens (mirrors the design spec; used in raw CSS only) ───── */
+:root {
+  --wink-lime: #c6f432;
+  --wink-lime-2: #8dbb00;
+  --wink-ink: #11130e;
+  --wink-black: #0b0b0c;
+  --wink-soft: #f7f9f2;
+  --wink-orange: #ff8b35;
+}
+
+/* ── Keyframes ─────────────────────────────────────────────────────────── */
+@keyframes wink-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-16px); }
+}
+@keyframes wink-float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+@keyframes wink-glow {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.06); }
+}
+@keyframes wink-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes wink-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+@keyframes wink-bar-rise {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes wink-pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+@keyframes wink-mascot-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes wink-laptop-glow {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
+@keyframes wink-confetti {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  12% { opacity: 1; }
+  100% { transform: translateY(-34px) rotate(180deg); opacity: 0; }
+}
+@keyframes wink-mesh-drift {
+  0%, 100% { transform: scale(1) translate(0, 0); }
+  50% { transform: scale(1.06) translate(-2%, 3%); }
+}
+@keyframes wink-wave-slide {
+  to { background-position: -1440px 100%; }
+}
+@keyframes wink-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes wink-progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+@keyframes wink-caret-blink {
+  0%, 45% { opacity: 1; }
+  50%, 95% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* ── Reusable animation classes ───────────────────────────────────────── */
+.wink-float { animation: wink-float 6s ease-in-out infinite; }
+.wink-float-slow { animation: wink-float-slow 8s ease-in-out infinite; }
+.wink-glow { animation: wink-glow 4s ease-in-out infinite; }
+.wink-orbit { animation: wink-orbit 26s linear infinite; }
+.wink-bar { transform-origin: bottom; animation: wink-bar-rise 1.1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.wink-pulse-dot { animation: wink-pulse-dot 1.6s ease-in-out infinite; }
+
+/* Mascot (inline SVG) part animations. Applied to the <g> groups in mascot.tsx. */
+.wink-mascot-float { animation: wink-mascot-float 5.5s ease-in-out infinite; }
+.wink-mascot-float-slow { animation: wink-mascot-float 7.5s ease-in-out infinite; }
+.wink-mascot-blink { transform-origin: 110px 78px; animation: wink-blink 4.5s ease-in-out infinite; }
+.wink-laptop-glow { animation: wink-laptop-glow 2.6s ease-in-out infinite; }
+.wink-confetti { animation: wink-confetti 2.8s ease-in-out infinite; }
+
+/* Hero backdrop — a soft lime/orange gradient mesh that slowly drifts
+   (replaces the static hero_lime_orange_abstract_shape.png). */
+/* GBP "live activity" panel — spinner + looping progress bar. */
+.wink-spin { animation: wink-spin 0.9s linear infinite; }
+.wink-progress { animation: wink-progress 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+/* Typing caret in the workbench reply draft. */
+.wink-caret { animation: wink-caret-blink 1s step-end infinite; }
+
+.wink-hero-mesh {
+  background:
+    radial-gradient(closest-side at 88% 12%, rgba(198, 244, 50, 0.55), transparent 72%),
+    radial-gradient(closest-side at 60% 78%, rgba(255, 122, 26, 0.32), transparent 70%),
+    radial-gradient(closest-side at 40% 30%, rgba(198, 244, 50, 0.28), transparent 68%);
+  -webkit-mask-image: linear-gradient(to left, black 45%, transparent 100%);
+  mask-image: linear-gradient(to left, black 45%, transparent 100%);
+  animation: wink-mesh-drift 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Team section — a seamless animated lime/orange wave on ink (replaces
+   the static background_dark_lime_wave.png). */
+.wink-ink-wave {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0b0b0c;
+}
+.wink-ink-wave::before,
+.wink-ink-wave::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 200%;
+  height: 180px;
+  bottom: -60px;
+  background-repeat: repeat-x;
+  background-size: 1440px 180px;
+}
+.wink-ink-wave::before {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 180' preserveAspectRatio='none'><path d='M0 90 C 240 20 480 160 720 90 C 960 20 1200 160 1440 90 L1440 180 L0 180 Z' fill='%23C6F432'/></svg>");
+  opacity: 0.5;
+  animation: wink-wave-slide 20s linear infinite;
+}
+.wink-ink-wave::after {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 180' preserveAspectRatio='none'><path d='M0 110 C 240 60 480 150 720 110 C 960 60 1200 150 1440 110 L1440 180 L0 180 Z' fill='%23FF7A1A'/></svg>");
+  opacity: 0.4;
+  animation: wink-wave-slide 30s linear infinite reverse;
+}
+
+/* The mascot's "eyes" blink: a thin overlay line across the face, off most of
+   the time. Applied to a positioned div over the mascot artwork. */
+.wink-eyes { animation: wink-blink 4.5s ease-in-out infinite; }
+
+/* A soft lime halo behind the mascot. */
+.wink-halo {
+  background: radial-gradient(circle at 50% 45%, rgba(198, 244, 50, 0.55), rgba(198, 244, 50, 0) 68%);
+}
+
+/* The hero's lime/orange abstract corner: fade it to the right edge so it
+   reads as a soft accent (like the reference) instead of a dark wall. */
+.wink-hero-shape {
+  -webkit-mask-image: linear-gradient(to left, black 55%, transparent 100%);
+  mask-image: linear-gradient(to left, black 55%, transparent 100%);
+  opacity: 0.85;
+}
+
+/* Faint dotted texture layer (decorative). */
+.wink-dots {
+  background-image: radial-gradient(rgba(17, 19, 14, 0.06) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Card hover-lift used across the marketing cards. */
+.wink-card-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.wink-card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px -22px rgba(17, 19, 14, 0.35);
+}
+
+/* ── Reusable component classes (brand-exact; keep sections terse) ────── */
+.wink-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.wink-eyebrow {
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: #ff8b35;
+}
+
+.wink-h2 {
+  font-weight: 800;
+  color: #11130e;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.wink-card {
+  background: #ffffff;
+  border: 1px solid #e5e9dc;
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(17, 19, 14, 0.05);
+}
+
+.wink-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #c6f432;
+  color: #11130e;
+  font-weight: 800;
+  border-radius: 9999px;
+  padding: 14px 26px;
+  line-height: 1;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  box-shadow: 0 8px 20px -10px rgba(141, 187, 0, 0.7);
+}
+.wink-btn:hover {
+  background: #d4f95c;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -10px rgba(141, 187, 0, 0.85);
+}
+.wink-btn:focus-visible {
+  outline: 3px solid #8dbb00;
+  outline-offset: 2px;
+}
+
+.wink-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #ffffff;
+  color: #11130e;
+  font-weight: 700;
+  border: 1.5px solid #d9dfd0;
+  border-radius: 9999px;
+  padding: 13px 24px;
+  line-height: 1;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.wink-btn-ghost:hover {
+  border-color: #8dbb00;
+  background: #f7f9f2;
+  transform: translateY(-1px);
+}
+.wink-btn-ghost:focus-visible {
+  outline: 3px solid #8dbb00;
+  outline-offset: 2px;
+}
+
+/* Scroll-reveal base state (Reveal component toggles .is-visible). */
+.wink-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wink-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Reduced motion: kill the ambient animation, keep content visible ─── */
+@media (prefers-reduced-motion: reduce) {
+  .wink-float,
+  .wink-float-slow,
+  .wink-glow,
+  .wink-orbit,
+  .wink-blink,
+  .wink-eyes,
+  .wink-pulse-dot,
+  .wink-mascot-float,
+  .wink-mascot-float-slow,
+  .wink-mascot-blink,
+  .wink-laptop-glow,
+  .wink-confetti,
+  .wink-hero-mesh,
+  .wink-ink-wave::before,
+  .wink-ink-wave::after,
+  .wink-spin,
+  .wink-progress,
+  .wink-caret {
+    animation: none !important;
+  }
+  .wink-bar {
+    animation: none !important;
+    transform: scaleY(1);
+  }
+  .wink-card-lift,
+  .wink-card-lift:hover {
+    transform: none;
+  }
+  .wink-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

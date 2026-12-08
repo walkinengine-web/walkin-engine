@@ -1,0 +1,11 @@
+{
+  "id": "ind_clinics",
+  "section": "07 Industries",
+  "title": "Clinics & Healthcare",
+  "format": "JPG/PNG",
+  "size": "800x600",
+  "transparent": false,
+  "saveTo": "apps/web/public/assets/images/industry_clinics.png",
+  "animation": "card fade/scale-in on scroll; image zoom on hover",
+  "copyPaste": "A bright, friendly, clean photograph of a modern medical clinic reception or consultation room, calm and organized with soft natural light, a subtle medical cross accent, landscape 4:3 crop, sharp and professional. No text, no watermark, no visible patient faces, no harsh shadows."
+}

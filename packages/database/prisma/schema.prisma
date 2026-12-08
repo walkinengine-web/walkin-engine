@@ -1,0 +1,1250 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["fullTextSearch", "fullTextIndex"]
+  engineType      = "binary"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Tenant {
+  id            String    @id @default(cuid())
+  name          String    @db.VarChar(100)
+  slug          String    @unique @db.VarChar(50)
+  plan          String    @default("FREE_TRIAL") @db.VarChar(20)
+  status        String    @default("TRIAL") @db.VarChar(20)
+  limits        Json
+  onboardedAt   DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  members       TenantMember[]
+  users         User[]
+  businesses    Business[]
+  integrations  Integration[]
+  agents        Agent[]
+  departments   Department[]
+  tasks         Task[]
+  workflows     Workflow[]
+  events        Event[]
+  businessMemory BusinessMemory[]
+  reports       Report[]
+  subscriptions Subscription[]
+  usageRecords  UsageRecord[]
+  notifications Notification[]
+  actionLogs    ActionLog[]
+  actionApprovals ActionApproval[]
+  plans         Plan[]
+
+  @@map("tenants")
+}
+
+model User {
+  id              String    @id @default(cuid())
+  email           String    @unique @db.VarChar(255)
+  hashedPassword  String?
+  firstName       String    @db.VarChar(50)
+  lastName        String    @db.VarChar(50)
+  role            String    @default("MEMBER") @db.VarChar(20)
+  status          String    @default("PENDING") @db.VarChar(20)
+  emailVerified   Boolean   @default(false)
+  emailVerifiedAt DateTime?
+  lastLoginAt     DateTime?
+  avatarUrl       String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  tenantId        String
+
+  tenant          Tenant         @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantMembers   TenantMember[]
+  notifications   Notification[]
+
+  @@map("users")
+  @@index([email])
+  @@index([role])
+}
+
+model TenantMember {
+  id        String   @id @default(cuid())
+  tenantId  String
+  userId    String
+  role      String   @default("MEMBER") @db.VarChar(20)
+  permissions Json
+  createdAt DateTime @default(now())
+
+  tenant    Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, userId])
+  @@map("tenant_members")
+}
+
+model Business {
+  id              String   @id @default(cuid())
+  tenantId        String
+  name            String   @db.VarChar(200)
+  slug            String
+  description     String?  @db.Text
+  industry        String   @db.VarChar(50)
+  category        String   @db.VarChar(100)
+  phone           String?  @db.VarChar(20)
+  email           String?  @db.VarChar(255)
+  website         String?  @db.VarChar(500)
+  address         String?  @db.VarChar(500)
+  city            String?  @db.VarChar(100)
+  state           String?  @db.VarChar(100)
+  country         String?  @db.VarChar(100)
+  postalCode      String?  @db.VarChar(20)
+  latitude        Float?
+  longitude       Float?
+  timezone        String   @default("UTC") @db.VarChar(50)
+  currency        String   @default("USD") @db.VarChar(3)
+  logoUrl         String?
+  coverImageUrl   String?
+  businessHours   Json?
+  services        Json
+  attributes      Json      @default("{}")
+  gbpAccountName  String?
+  gbpLocationId   String?
+  gbpConnectedAt  DateTime?
+  gbpSyncEnabled  Boolean   @default(false)
+  gbpLastSyncAt   DateTime?
+  status          String    @default("PENDING") @db.VarChar(20)
+  // Strategy brain (§1): deterministic classification + chosen playbook.
+  businessType    String?   @db.VarChar(20) // HYPER_LOCAL|CITY_WIDE|STATE_WIDE|NATIONAL|ONLINE_ONLY
+  serviceArea     String?   @db.VarChar(200)
+  primaryGoal     String?   @db.VarChar(30) // MORE_CALLS|MORE_VISITS|REVIEW_VELOCITY|MORE_BOOKINGS|BRAND
+  brandVoice      Json?
+  strategy        Json?     // generated plan: phases, keyword set, cadence, targets
+  metadata        Json      @default("{}")
+  businessMemory  Json      @default("[]")
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  tenant          Tenant          @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  locations       Location[]
+  integrations    Integration[]
+  agents          Agent[]
+  tasks           Task[]
+  workflows       Workflow[]
+  events          Event[]
+  businessMemoryRecords BusinessMemory[]
+  reviews         Review[]
+  posts           Post[]
+  keywords        Keyword[]
+  rankingSnapshots RankingSnapshot[]
+  competitors     Competitor[]
+  crmLeads        CrmLead[]
+  citations       Citation[]
+  actionApprovals ActionApproval[]
+  actionLogs      ActionLog[]
+  reports         Report[]
+  usageRecords    UsageRecord[]
+  notifications   Notification[]
+  profileAudits   ProfileAudit[]
+  websiteAudits   WebsiteAudit[]
+  healthScores    HealthScore[]
+  recommendations Recommendation[]
+  syncJobs        SyncJob[]
+  geoGridPoints   GeoGridPoint[]
+  plans           Plan[]
+  reviewCampaigns ReviewCampaign[]
+  reviewQrEvents  ReviewQrEvent[]
+  reviewInsights  ReviewInsight[]
+  reviewAiRequests ReviewAiRequest[]
+
+  @@unique([tenantId, slug])
+  @@map("businesses")
+  @@index([tenantId, status])
+  @@index([tenantId, industry])
+}
+
+model Location {
+  id              String   @id @default(cuid())
+  businessId      String
+  name            String   @db.VarChar(200)
+  address         String?  @db.VarChar(500)
+  city            String?  @db.VarChar(100)
+  state           String?  @db.VarChar(100)
+  country         String?  @db.VarChar(100)
+  postalCode      String?  @db.VarChar(20)
+  latitude        Float?
+  longitude       Float?
+  phone           String?  @db.VarChar(20)
+  email           String?  @db.VarChar(255)
+  timezone        String   @default("UTC") @db.VarChar(50)
+  gbpLocationId   String?
+  gbpConnectedAt  DateTime?
+  gbpSyncEnabled  Boolean   @default(false)
+  gbpLastSyncAt   DateTime?
+  isPrimary       Boolean   @default(false)
+  metadata        Json      @default("{}")
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  business        Business       @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  reviews         Review[]
+  posts           Post[]
+  rankingSnapshots RankingSnapshot[]
+  reviewCampaigns ReviewCampaign[]
+
+  @@map("locations")
+  @@index([businessId])
+}
+
+model Integration {
+  id            String    @id @default(cuid())
+  tenantId      String
+  businessId    String?
+  provider      String    @db.VarChar(50)
+  name          String    @db.VarChar(100)
+  status        String    @default("NOT_ENABLED") @db.VarChar(20)
+  credentials   Json
+  config        Json       @default("{}")
+  lastSyncAt    DateTime?
+  lastError     String?
+  connectedAt   DateTime?
+  disconnectedAt DateTime?
+  metadata      Json       @default("{}")
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  tenant        Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  business      Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, provider, businessId])
+  @@map("integrations")
+  @@index([tenantId, provider, status])
+}
+
+model OAuthCredential {
+  id           String    @id @default(cuid())
+  tenantId     String
+  businessId   String?
+  provider     String    @db.VarChar(50)
+  accessToken  String    @db.VarChar(2000)
+  refreshToken String?   @db.VarChar(2000)
+  expiresAt    DateTime?
+  scope        String    @db.VarChar(500)
+  tokenType    String    @default("Bearer") @db.VarChar(20)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@unique([tenantId, provider, businessId])
+  @@map("oauth_credentials")
+}
+
+model Department {
+  id              String   @id @default(cuid())
+  tenantId        String
+  name            String   @db.VarChar(100)
+  code            String   @db.VarChar(50)
+  description     String?  @db.VarChar(500)
+  coordinatorAgentId String?
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  tenant          Tenant  @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  agents          Agent[]
+
+  @@unique([tenantId, code])
+  @@map("departments")
+}
+
+model Agent {
+  id              String   @id @default(cuid())
+  tenantId        String
+  businessId      String?
+  departmentId    String?
+  name            String   @db.VarChar(100)
+  code            String   @db.VarChar(50)
+  description     String?  @db.VarChar(500)
+  systemPrompt    String   @db.Text
+  role            String   @db.VarChar(200)
+  responsibilities Json
+  skills          Json
+  tools           Json
+  inputSchema     Json
+  outputSchema    Json
+  permissionLevel String   @default("L0_READ") @db.VarChar(20)
+  status          String   @default("IDLE") @db.VarChar(20)
+  isActive        Boolean  @default(true)
+  config          Json     @default("{}")
+  metadata        Json     @default("{}")
+  lastExecutedAt  DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  tenant          Tenant         @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  business        Business?      @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  department      Department?    @relation(fields: [departmentId], references: [id])
+  tasks           Task[]
+  executions      AgentExecution[]
+  actionLogs      ActionLog[]
+  actionApprovals ActionApproval[]
+
+  @@unique([tenantId, code, businessId])
+  @@map("agents")
+  @@index([tenantId, businessId, status])
+}
+
+model AgentSkill {
+  id          String   @id @default(cuid())
+  agentId     String
+  name        String   @db.VarChar(100)
+  description String?  @db.VarChar(500)
+  parameters  Json     @default("{}")
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  @@map("agent_skills")
+  @@index([agentId])
+}
+
+model AgentTool {
+  id          String   @id @default(cuid())
+  agentId     String
+  name        String   @db.VarChar(100)
+  description String?  @db.VarChar(500)
+  provider    String   @db.VarChar(50)
+  config      Json     @default("{}")
+  permissions Json    @default("[]")
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  @@map("agent_tools")
+  @@index([agentId])
+}
+
+model Task {
+  id              String   @id @default(cuid())
+  tenantId        String
+  businessId      String?
+  agentId         String
+  departmentId    String?
+  type            String   @db.VarChar(100)
+  title           String   @db.VarChar(200)
+  description     String?  @db.Text
+  input           Json
+  output          Json?
+  status          String   @default("PENDING") @db.VarChar(20)
+  priority        String   @default("MEDIUM") @db.VarChar(20)
+  parentTaskId    String?
+  executionBudget Int      @default(10)
+  timeoutMs       Int      @default(120000)
+  maxRetries      Int      @default(3)
+  retryCount      Int      @default(0)
+  error           String?
+  result          Json?
+  startedAt       DateTime?
+  completedAt     DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  tenant          Tenant         @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  business        Business?      @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  agent           Agent          @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  executions      AgentExecution[]
+  workflowRuns    WorkflowRun[]
+
+  @@map("tasks")
+  @@index([tenantId, status, priority])
+  @@index([agentId, status])
+  @@index([tenantId, businessId, status])
+}
+
+model AgentExecution {
+  id           String   @id @default(cuid())
+  taskId       String
+  agentId      String
+  input        Json
+  output       Json?
+  status       String   @default("PENDING") @db.VarChar(20)
+  error        String?
+  startedAt    DateTime?
+  completedAt  DateTime?
+  durationMs   Int?
+  tokensUsed   Int?
+  cost         Float?
+  model        String?  @db.VarChar(100)
+  provider     String?  @db.VarChar(50)
+  retryCount   Int      @default(0)
+  metadata     Json     @default("{}")
+  createdAt    DateTime @default(now())
+
+  task Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  agent Agent @relation(fields: [agentId], references: [id], onDelete: Cascade)
+
+  @@map("agent_executions")
+  @@index([taskId])
+  @@index([agentId, status, createdAt])
+}
+
+model Workflow {
+  id              String   @id @default(cuid())
+  tenantId        String
+  businessId      String?
+  name            String   @db.VarChar(100)
+  description     String?  @db.VarChar(500)
+  type            String   @db.VarChar(50)
+  trigger         Json
+  steps           Json
+  schedule        String?
+  isActive        Boolean  @default(true)
+  isSystem        Boolean  @default(false)
+  lastRunAt       DateTime?
+  metadata        Json     @default("{}")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  tenant    Tenant         @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  business  Business?      @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  runs      WorkflowRun[]
+
+  @@map("workflows")
+  @@index([tenantId, businessId, isActive])
+}
+
+model WorkflowRun {
+  id          String   @id @default(cuid())
+  workflowId  String
+  tenantId    String
+  businessId  String?
+  taskId      String
+  status      String   @default("PENDING") @db.VarChar(20)
+  input       Json     @default("{}")
+  output      Json?
+  steps       Json?
+  error       String?
+  startedAt   DateTime?
+  completedAt DateTime?
+  durationMs  Int?
+  createdAt   DateTime @default(now())
+
+  workflow Workflow @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+  task     Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@map("workflow_runs")
+  @@index([workflowId, status])
+  @@index([tenantId, businessId])
+}
+
+model Event {
+  id          String   @id @default(cuid())
+  tenantId    String
+  businessId  String?
+  type        String   @db.VarChar(100)
+  source      String   @db.VarChar(50)
+  payload     Json
+  metadata    Json     @default("{}")
+  processedAt DateTime?
+  createdAt   DateTime @default(now())
+
+  tenant   Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  business Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@map("events")
+  @@index([tenantId, type, processedAt])
+  @@index([tenantId, createdAt])
+}
+
+model BusinessMemory {
+  id          String   @id @default(cuid())
+  tenantId    String
+  businessId  String
+  category    String   @db.VarChar(50)
+  key         String   @db.VarChar(100)
+  value       Json
+  confidence  Float    @default(1.0)
+  source      String   @db.VarChar(50)
+  expiresAt   DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  tenant   Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  business Business  @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@unique([businessId, category, key])
+  @@map("business_memory")
+  @@index([businessId, category])
+}
+
+model Review {
+  id              String   @id @default(cuid())
+  tenantId        String
+  businessId      String
+  locationId      String?
+  platform        String   @db.VarChar(20)
+  externalId      String   @db.VarChar(255)
+  authorName      String?  @db.VarChar(100)
+  authorAvatarUrl String?
+  rating          Int
+  text            String?  @db.Text
+  reviewUrl       String?
+  response        String?  @db.Text
+  respondedAt     DateTime?
+  respondedBy     String?
+  isRecommended   Boolean?
+  sentiment       String?  @db.VarChar(20)
+  // Set to "AI" when sentiment/keywords are model-generated (vs. Google).
+  // Required so the UI labels AI outputs honestly and never passes them
+  // off as Google-provided data.
+  sentimentSource String?  @db.VarChar(20) // GOOGLE|AI|MANUAL
+  aiReplyDraft    String?  @db.Text
+  aiReplyApproved Boolean?
+  aiReplyPublishedAt DateTime?
+  keywords        Json     @default("[]")
+  metadata        Json     @default("{}")
+  publishedAt     DateTime?
+  fetchedAt       DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  business Business  @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  location Location? @relation(fields: [locationId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, platform, externalId])
+  @@map("reviews")
+  @@index([tenantId, businessId, rating])
+  @@index([tenantId, publishedAt])
+}
+
+model Post {
+  id            String   @id @default(cuid())
+  tenantId      String
+  businessId    String
+  locationId    String?
+  platform      String   @db.VarChar(20)
+  title         String?  @db.VarChar(200)
+  content       String   @db.Text
+  contentType   String   @default("UPDATE") @db.VarChar(20)
+  mediaUrls     Json     @default("[]")
+  topic         String?  @db.VarChar(100)
+  status        String   @default("DRAFT") @db.VarChar(20)
+  scheduledAt   DateTime?
+  publishedAt   DateTime?
+  publishedUrl  String?
+  error         String?
+  metadata      Json     @default("{}")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  business Business  @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  location Location? @relation(fields: [locationId], references: [id], onDelete: Cascade)
+
+  @@map("posts")
+  @@index([tenantId, businessId, status])
+  @@index([tenantId, scheduledAt])
+}
+
+model Keyword {
+  id            String   @id @default(cuid())
+  tenantId      String
+  businessId    String
+  term          String   @db.VarChar(200)
+  category      String?  @db.VarChar(50)
+  intent        String?  @db.VarChar(20)
+  searchVolume  Int?
+  volumeSource  String?  @db.VarChar(50) // which provider reported the volume, or null if estimated/absent
+  difficulty    Float?
+  cpc           Float?
+  position      Int?     // most recent observed position (nullable; distinct from not-found)
+  previousPosition Int?
+  change        Float?
+  targetPosition Int?
+  latitude      Float?
+  longitude     Float?
+  // Most recent sync state. Lets the UI show "Not Connected / Last Sync
+  // Failed / Data Unavailable" instead of inventing a number.
+  lastSyncStatus String?  @db.VarChar(20) // SUCCESS|ERROR|NOT_FOUND|NOT_CONFIGURED
+  lastSyncError  String?
+  isTracked     Boolean  @default(true)
+  metadata      Json     @default("{}")
+  lastCheckedAt DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  business  Business       @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  rankings  RankingSnapshot[]
+  geoGridPoints GeoGridPoint[]
+
+  @@unique([tenantId, businessId, term])
+  @@map("keywords")
+  @@index([tenantId, businessId, isTracked])
+}
+
+model RankingSnapshot {
+  id            String   @id @default(cuid())
+  tenantId      String
+  businessId    String
+  keywordId     String
+  locationId    String?
+  // Observed SERP position. Null when the target was NOT found within the
+  // checked depth (distinct from a genuine rank-101 / rank-0). Use `notFound`.
+  position      Int?
+  previousPosition Int?
+  change        Float?
+  url           String?  @db.VarChar(500)
+  competitorId  String?
+  // Which provider actually produced this observation. Required so a snapshot
+  // is never silently attributed to a fake / internal source.
+  provider      String?  @db.VarChar(50)
+  status        String   @default("OBSERVED") @db.VarChar(20) // OBSERVED|NOT_FOUND|ERROR|API_ERROR
+  notFound      Boolean  @default(false)
+  checkDepth    Int?
+  latitude      Float?
+  longitude     Float?
+  metadata      Json     @default("{}")
+  checkedAt     DateTime @default(now())
+  createdAt     DateTime @default(now())
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  location Location? @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  keyword  Keyword @relation(fields: [keywordId], references: [id], onDelete: Cascade)
+
+  @@map("ranking_snapshots")
+  @@index([tenantId, businessId, keywordId, checkedAt])
+  @@index([provider, checkedAt])
+}
+
+model Competitor {
+  id              String   @id @default(cuid())
+  tenantId        String
+  businessId      String
+  name            String   @db.VarChar(200)
+  website         String?  @db.VarChar(500)
+  address         String?  @db.VarChar(500)
+  city            String?  @db.VarChar(100)
+  state           String?  @db.VarChar(100)
+  country         String?  @db.VarChar(100)
+  latitude        Float?
+  longitude       Float?
+  gbpUrl          String?  @db.VarChar(500)
+  description     String?  @db.Text
+  rating          Float?
+  reviewCount     Int?
+  // Where this competitor was actually discovered. Recorded so we never
+  // present an assumed "nearby business" as a verified competitor.
+  source          String?  @db.VarChar(30) // SEARCH_RESULT|MANUAL|GBP_API
+  sourceDetail    String?
+  strengths       Json     @default("[]")
+  weaknesses      Json     @default("[]")
+  keywords        Json     @default("[]")
+  metadata        Json     @default("{}")
+  lastAnalyzedAt  DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, businessId, name])
+  @@map("competitors")
+  @@index([tenantId, businessId])
+}
+
+model CrmLead {
+  id              String   @id @default(cuid())
+  tenantId        String
+  businessId      String
+  locationId      String?
+  name            String   @db.VarChar(100)
+  email           String?  @db.VarChar(255)
+  phone           String?  @db.VarChar(20)
+  source          String   @db.VarChar(50)
+  status          String   @default("NEW") @db.VarChar(20)
+  notes           String?  @db.Text
+  tags            Json     @default("[]")
+  customFields    Json     @default("{}")
+  convertedAt     DateTime?
+  convertedToCustomerId String?
+  metadata        Json     @default("{}")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@map("crm_leads")
+  @@index([tenantId, businessId, status])
+  @@index([tenantId, source])
+}
+
+model ActionApproval {
+  id          String   @id @default(cuid())
+  tenantId    String
+  businessId  String
+  actionType  String   @db.VarChar(50)
+  actionData  Json
+  agentId     String
+  agentName   String   @db.VarChar(100)
+  reason      String   @db.Text
+  riskLevel   String   @default("MEDIUM") @db.VarChar(20)
+  status      String   @default("PENDING") @db.VarChar(20)
+  approvedBy  String?
+  approvedAt  DateTime?
+  rejectedReason String?
+  executedAt  DateTime?
+  createdAt   DateTime @default(now())
+
+  tenant   Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  business Business  @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  agent    Agent     @relation(fields: [agentId], references: [id], onDelete: Cascade)
+
+  @@map("action_approvals")
+  @@index([tenantId, status])
+  @@index([agentId])
+}
+
+model ActionLog {
+  id            String   @id @default(cuid())
+  tenantId      String
+  businessId    String
+  actionType    String   @db.VarChar(50)
+  actionData    Json
+  agentId       String
+  agentName     String   @db.VarChar(100)
+  department    String?  @db.VarChar(50)
+  result        Json?
+  status        String   @db.VarChar(20)
+  externalResponse Json?
+  verified      Boolean  @default(false)
+  verificationResult Json?
+  durationMs    Int?
+  error         String?
+  createdAt     DateTime @default(now())
+
+  tenant   Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  business Business  @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  agent    Agent     @relation(fields: [agentId], references: [id], onDelete: Cascade)
+
+  @@map("action_logs")
+  @@index([tenantId, businessId, actionType])
+  @@index([agentId, createdAt])
+}
+
+model Report {
+  id          String   @id @default(cuid())
+  tenantId    String
+  businessId  String
+  type        String   @db.VarChar(50)
+  name        String   @db.VarChar(200)
+  description String?  @db.VarChar(500)
+  parameters  Json     @default("{}")
+  data        Json?
+  format      String   @default("PDF") @db.VarChar(10)
+  fileUrl     String?
+  status      String   @default("PENDING") @db.VarChar(20)
+  generatedBy String?  @db.VarChar(50)
+  scheduled   Boolean  @default(false)
+  scheduledAt DateTime?
+  createdAt   DateTime @default(now())
+
+  tenant   Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  business Business  @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@map("reports")
+  @@index([tenantId, businessId, type])
+}
+
+model Subscription {
+  id                    String   @id @default(cuid())
+  tenantId              String
+  planId                String   @db.VarChar(20)
+  planName              String   @db.VarChar(50)
+  status                String   @default("TRIALING") @db.VarChar(20)
+  currentPeriodStart    DateTime
+  currentPeriodEnd      DateTime
+  cancelAtPeriodEnd     Boolean  @default(false)
+  canceledAt            DateTime?
+  trialStart            DateTime?
+  trialEnd              DateTime?
+  stripeSubscriptionId  String?
+  razorpaySubscriptionId String?
+  metadata              Json     @default("{}")
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId])
+  @@map("subscriptions")
+}
+
+model UsageRecord {
+  id          String   @id @default(cuid())
+  tenantId    String
+  businessId  String?
+  recordType  String   @db.VarChar(20)
+  resourceType String  @db.VarChar(20)
+  resourceId  String?
+  amount      Float
+  unit        String   @db.VarChar(20)
+  cost        Float    @default(0)
+  metadata    Json     @default("{}")
+  recordedAt  DateTime @default(now())
+  createdAt   DateTime @default(now())
+
+  tenant   Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  business Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@map("usage_records")
+  @@index([tenantId, recordType, recordedAt])
+}
+
+// P0.4 — verified-payment-event ledger (webhook idempotency + replay protection).
+// Each gateway-delivered event is recorded ONCE, keyed by (gateway, eventKey).
+// A retried or replayed webhook with the same key is a no-op, so a paid plan is
+// never double-activated and a customer's invoices are never double-recorded.
+// The raw-body hash is stored so an operator can audit exactly what was accepted.
+model WebhookEvent {
+  id          String   @id @default(cuid())
+  gateway     String   @db.VarChar(20)
+  // The gateway's own event id (Razorpay `evt_...`), or a synthetic
+  // "payment:<id>:<event>" key when the payload carries none.
+  eventKey    String   @db.VarChar(200)
+  eventType   String   @db.VarChar(100)
+  tenantId    String?
+  paymentId   String?
+  orderId     String?
+  // PROCESSED | SKIPPED_DUPLICATE | IGNORED
+  status      String   @default("PROCESSED") @db.VarChar(20)
+  rawHash     String?  @db.VarChar(80)
+  processedAt DateTime @default(now())
+  createdAt   DateTime @default(now())
+
+  @@unique([gateway, eventKey])
+  @@map("webhook_events")
+  @@index([tenantId, eventType])
+  @@index([paymentId])
+}
+
+model Notification {
+  id          String   @id @default(cuid())
+  tenantId    String
+  userId      String
+  businessId  String?
+  type        String   @db.VarChar(50)
+  title       String   @db.VarChar(200)
+  message     String   @db.Text
+  data        Json     @default("{}")
+  isRead      Boolean  @default(false)
+  readAt      DateTime?
+  channel     String   @default("IN_APP") @db.VarChar(20)
+  status      String   @default("PENDING") @db.VarChar(20)
+  metadata    Json     @default("{}")
+  createdAt   DateTime @default(now())
+
+  tenant   Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  business Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("notifications")
+  @@index([tenantId, userId, isRead])
+  @@index([tenantId, createdAt])
+}
+
+// ---------------------------------------------------------------------------
+// GBP audit + local-SEO intelligence (Module K).
+// Every table is tenant-scoped. Scores/positions are nullable on purpose: a
+// null means "not computed / insufficient data / provider unavailable" and the
+// UI must render that honestly instead of fabricating a number.
+// ---------------------------------------------------------------------------
+
+model ProfileAudit {
+  id          String   @id @default(cuid())
+  tenantId    String
+  businessId  String
+  locationId  String?
+  // Overall completion, 0-100. Null when we could not read enough data.
+  // We never emit a fabricated 100.
+  completionScore   Float?
+  totalApplicableFields Int?
+  completedFields     Int?
+  unavailableFields   Int?  // fields we could NOT read (API/permission gap)
+  missingFields     Json    @default("[]")
+  fieldDetails      Json    @default("[]")
+  status      String   @default("COMPLETED") @db.VarChar(20) // COMPLETED|PARTIAL|FAILED|INSUFFICIENT_DATA
+  source      String   @default("GBP_BIZINFO") @db.VarChar(30)
+  dataAsOf    DateTime?
+  error       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@map("profile_audits")
+  @@index([tenantId, businessId, createdAt])
+}
+
+model WebsiteAudit {
+  id            String   @id @default(cuid())
+  tenantId      String
+  businessId    String
+  url           String?  @db.VarChar(500)
+  overallScore  Float?
+  technicalScore Float?
+  onpageScore   Float?
+  localSeoScore  Float?
+  schemaScore   Float?
+  checks        Json     @default("[]")
+  status        String   @default("COMPLETED") @db.VarChar(20) // COMPLETED|PARTIAL|FAILED|PROVIDER_UNAVAILABLE|NO_CREDENTIALS
+  provider      String?  @db.VarChar(50)
+  dataAsOf      DateTime?
+  error         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@map("website_audits")
+  @@index([tenantId, businessId, createdAt])
+}
+
+model HealthScore {
+  id            String   @id @default(cuid())
+  tenantId      String
+  businessId    String
+  locationId    String?
+  overallScore  Float?
+  breakdown     Json     @default("{}")
+  weights       Json     @default("{}")
+  status        String   @default("COMPUTED") @db.VarChar(20) // COMPUTED|INSUFFICIENT_DATA|FAILED
+  dataAsOf      DateTime?
+  note          String?
+  createdAt     DateTime @default(now())
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@map("health_scores")
+  @@index([tenantId, businessId, createdAt])
+}
+
+model GeoGridPoint {
+  id            String   @id @default(cuid())
+  tenantId      String
+  businessId    String
+  syncJobId     String?
+  keywordId     String?
+  keywordTerm   String   @db.VarChar(200)
+  gridId        String   @db.VarChar(50)
+  row           Int
+  col           Int
+  latitude      Float
+  longitude     Float
+  // Observed rank at this cell. Null when not found within depth or API error.
+  position      Int?
+  notFound      Boolean  @default(false)
+  status        String   @default("OBSERVED") @db.VarChar(20) // OBSERVED|NOT_FOUND|API_ERROR|NOT_CONFIGURED
+  provider      String?  @db.VarChar(50)
+  checkDepth    Int?
+  searchedAt    DateTime @default(now())
+  createdAt     DateTime @default(now())
+
+  business Business  @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  keyword  Keyword?  @relation(fields: [keywordId], references: [id], onDelete: SetNull)
+  syncJob  SyncJob?  @relation(fields: [syncJobId], references: [id], onDelete: SetNull)
+
+  @@map("geo_grid_points")
+  @@index([tenantId, businessId, keywordTerm, gridId, searchedAt])
+  @@index([provider, searchedAt])
+  @@index([tenantId])
+}
+
+model Recommendation {
+  id            String   @id @default(cuid())
+  tenantId      String
+  businessId    String
+  locationId    String?
+  title         String   @db.VarChar(200)
+  problem       String?  @db.Text
+  evidence      Json     @default("{}")
+  source        String?  @db.VarChar(30) // GOOGLE|THIRD_PARTY|CALCULATED|AI
+  recommendedAction String? @db.Text
+  benefit       String?  @db.Text
+  priority      String   @default("MEDIUM") @db.VarChar(10) // LOW|MEDIUM|HIGH|CRITICAL
+  confidence    Float?
+  correlationNote String?
+  status        String   @default("PENDING") @db.VarChar(20) // PENDING|APPROVED|REJECTED|EXECUTED|DISMISSED|EXPIRED
+  approvedBy    String?
+  approvedAt    DateTime?
+  executedAt    DateTime?
+  executionResult Json?
+  aiGenerated   Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  planItems PlanItem[]
+
+  @@map("recommendations")
+  @@index([tenantId, businessId, status])
+  @@index([tenantId, businessId, priority])
+  @@index([tenantId])
+}
+
+// ── §1.4 Forward plan — the 90-day game ─────────────────────────────────
+// The daily cycle executes a slice; the Plan is the *why*. One ACTIVE plan
+// per business. PlanItem is the unit the cycle and the dashboard both read:
+// "today's move" = items where day = elapsed days and status = PLANNED.
+model Plan {
+  id           String   @id @default(cuid())
+  tenantId     String
+  businessId   String
+  businessType String   @db.VarChar(20) // classified playbook this plan was built from
+  horizonDays  Int      @default(90)
+  startedAt    DateTime @default(now())
+  endsAt       DateTime
+  status       String   @default("ACTIVE") @db.VarChar(20) // ACTIVE|COMPLETED|SUPERSEDED|ABANDONED
+  northStar    String?  @db.VarChar(200)
+  summary      String?  @db.Text
+  version      Int      @default(1)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  tenant   Tenant      @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  business Business    @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  phases   PlanPhase[]
+  items    PlanItem[]
+
+  @@unique([businessId, status])
+  @@map("plans")
+  @@index([tenantId, businessId, status])
+  @@index([tenantId])
+}
+
+model PlanPhase {
+  id         String   @id @default(cuid())
+  planId     String
+  tenantId   String
+  businessId String
+  index      Int // 0=Foundation 1=Growth 2=Domination
+  name       String   @db.VarChar(40)
+  goal       String?  @db.Text
+  startDay   Int
+  endDay     Int
+  startsAt   DateTime
+  endsAt     DateTime
+  kpi        String?  @db.VarChar(200)
+  target     String?  @db.VarChar(200)
+  status     String   @default("PENDING") @db.VarChar(20) // PENDING|ACTIVE|COMPLETE
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  plan  Plan       @relation(fields: [planId], references: [id], onDelete: Cascade)
+  items PlanItem[]
+
+  @@unique([planId, index])
+  @@map("plan_phases")
+  @@index([tenantId, businessId])
+}
+
+model PlanItem {
+  id               String    @id @default(cuid())
+  planId           String
+  phaseId          String
+  tenantId         String
+  businessId       String
+  recommendationId String?
+  sequence         Int
+  day              Int // 0-based day within the plan horizon
+  dueAt            DateTime
+  lever            String    @db.VarChar(40) // GBP_COMPLETENESS|REVIEWS|CONTENT|KEYWORDS|CITATIONS|RANKING|WEBSITE
+  title            String    @db.VarChar(200)
+  detail           String?   @db.Text
+  target           String?   @db.VarChar(200)
+  impact           String    @default("MEDIUM") @db.VarChar(20) // LOW|MEDIUM|HIGH
+  autonomy         String    @default("AUTO") @db.VarChar(10) // AUTO|APPROVAL
+  status           String    @default("PLANNED") @db.VarChar(20) // PLANNED|DONE|SKIPPED|FAILED
+  completedAt      DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  plan           Plan            @relation(fields: [planId], references: [id], onDelete: Cascade)
+  phase          PlanPhase       @relation(fields: [phaseId], references: [id], onDelete: Cascade)
+  recommendation Recommendation? @relation(fields: [recommendationId], references: [id], onDelete: SetNull)
+
+  @@map("plan_items")
+  @@index([planId, day])
+  @@index([phaseId, sequence])
+  @@index([tenantId, businessId, status])
+  @@index([dueAt, status])
+  @@index([recommendationId])
+}
+
+model SyncJob {
+  id            String   @id @default(cuid())
+  tenantId      String
+  businessId    String?
+  provider      String   @db.VarChar(50)
+  jobType       String   @db.VarChar(50) // GBP_PROFILE|GBP_PERFORMANCE|RANK_TRACK|GEO_GRID|WEBSITE_AUDIT|REVIEW_SYNC
+  status        String   @default("PENDING") @db.VarChar(20) // PENDING|RUNNING|SUCCEEDED|FAILED|CANCELLED|SKIPPED
+  scheduledAt   DateTime?
+  startedAt     DateTime?
+  finishedAt    DateTime?
+  attempt       Int      @default(0)
+  maxAttempts   Int      @default(3)
+  nextRetryAt   DateTime?
+  backoffSeconds Int?
+  itemsProcessed Int?
+  itemsFailed    Int?
+  lastError     String?
+  idempotencyKey String? @db.VarChar(100)
+  metadata      Json     @default("{}")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  business  Business?      @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  geoGridPoints GeoGridPoint[]
+
+  @@map("sync_jobs")
+  @@index([tenantId, status, scheduledAt])
+  @@index([provider, status])
+  @@unique([idempotencyKey])
+}
+
+// §5.4 / §2 item 4 — NAP citation tracking per targeted directory.
+// Honesty invariants:
+//   - A PLANNED row is a baseline only (the target the plan aims at). It
+//     carries expectedNap (what the listing SHOULD say) and NOTHING observed.
+//   - LISTED/MISMATCH/NOT_LISTED require observedNap + observedSource +
+//     observedAt — a real observation (a configured directory checker, or
+//     the owner confirming). No code path ever marks a row observed from
+//     the baseline alone.
+//   - The consistency score is computed ONLY over observed rows; when none
+//     are observed the score is null, never fabricated.
+// ── GBP Review Growth Engine ────────────────────────────────────────────────
+// QR campaigns + customer review experience + AI writing/keyword/insight
+// surfaces. Honesty invariants:
+//   - `code` is a random public short code — cuids never appear in URLs.
+//   - `destinationStatus` labels HOW the Google destination was obtained
+//     (RESOLVED=official placeId write-review URL, FALLBACK=Maps search,
+//     CUSTOM=owner-supplied Google-host URL, GATED=no reliable source). A
+//     GATED campaign still works (the customer taps "Open Google Maps
+//     search") — it is never presented as an official review page.
+//   - Scan/click events are anonymous (ipHash, no raw IP, no PII).
+//   - A Google redirect is NEVER counted as a published review; confirmed
+//     reviews come only from the synced Review store (platform=GOOGLE).
+model ReviewCampaign {
+  id              String   @id @default(cuid())
+  tenantId        String
+  businessId      String
+  locationId      String?
+  name            String   @db.VarChar(200)
+  // Public short code (nanoid). Unique — the QR payload /r/{code} resolves
+  // against this index.
+  code            String   @unique @db.VarChar(16)
+  status          String   @default("ACTIVE") @db.VarChar(20) // ACTIVE|PAUSED|EXPIRED
+  // DYNAMIC: the QR encodes {app}/r/{code} (destination changeable later,
+  // one printed QR). STATIC: the QR encodes the current Google destination.
+  qrFormat        String   @default("DYNAMIC") @db.VarChar(10) // DYNAMIC|STATIC
+  // Destination config. AUTO resolves via placeId (owner-supplied) or the
+  // Google Places API when GOOGLE_MAPS_API_KEY is configured; otherwise it
+  // falls back to a Maps-search link and says so (destinationStatus FALLBACK
+  // or GATED) — never a fabricated placeId.
+  destinationMode     String   @default("AUTO") @db.VarChar(20) // AUTO|PLACE_ID|SEARCH|CUSTOM
+  placeId           String?  @db.VarChar(255)
+  reviewUrl         String?  @db.VarChar(500)
+  customUrl         String?  @db.VarChar(500) // only for CUSTOM mode; must be a google.com / google.co.in host
+  destinationStatus String?  @db.VarChar(20)  // RESOLVED|FALLBACK|CUSTOM|GATED
+  destinationNote   String?  @db.VarChar(300) // human label shown in the UI
+  branding          Json     @default("{}")    // { cta, frameColor, logoUrl, showBusinessName }
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  business  Business         @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  location  Location?        @relation(fields: [locationId], references: [id], onDelete: SetNull)
+  events    ReviewQrEvent[]
+  aiRequests ReviewAiRequest[]
+
+  @@index([tenantId, businessId, status])
+  @@index([tenantId, locationId])
+  @@map("review_campaigns")
+}
+
+model ReviewQrEvent {
+  id         String   @id @default(cuid())
+  tenantId   String
+  businessId String
+  campaignId String
+  type       String   @db.VarChar(20)  // SCAN|LANDING|GOOGLE_CLICK|COPY|AI_POLISH
+  deviceType String?  @db.VarChar(20)  // desktop|mobile|tablet|null (client-reported)
+  source     String?  @db.VarChar(50)  // campaign source tag from the QR URL (?src=)
+  ipHash     String?  @db.VarChar(64)  // SHA-256(ip + per-tenant salt); raw IPs are never stored
+  metadata   Json     @default("{}")
+  createdAt  DateTime @default(now())
+
+  campaign ReviewCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  business Business       @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@index([campaignId, type, createdAt])
+  @@index([tenantId, businessId, type, createdAt])
+  @@map("review_qr_events")
+}
+
+model ReviewInsight {
+  id                    String   @id @default(cuid())
+  tenantId              String
+  businessId            String
+  // ISO week (yyyy-ww). Unique per business+week → the weekly job upserts,
+  // never duplicates (idempotent re-run = same row, refreshed metrics).
+  periodWeek            String   @db.VarChar(10)
+  metrics               Json     @default("{}")   // review counts/avg/rating distribution, response rate, QR funnel snapshot
+  sentimentDistribution Json     @default("{}")   // POSITIVE|NEGATIVE|NEUTRAL counts from classified reviews
+  topics                Json     @default("[]")  // { praised: string[], complained: string[] }
+  summary               String?  @db.Text        // LLM weekly summary; null when no provider (honest, not invented)
+  aiGenerated           Boolean  @default(false)
+  generatedAt           DateTime @default(now())
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@unique([businessId, periodWeek])
+  @@index([tenantId, businessId, periodWeek])
+  @@map("review_insights")
+}
+
+model ReviewAiRequest {
+  id         String   @id @default(cuid())
+  tenantId   String
+  businessId String?
+  campaignId String?
+  purpose    String   @db.VarChar(20)  // POLISH|REPLY_DRAFT|INSIGHT|KEYWORD
+  model      String?  @db.VarChar(50)
+  inputTokens  Int?
+  outputTokens Int?
+  cost       Float?
+  status     String   @default("OK") @db.VarChar(20) // OK|NO_PROVIDER|QUOTA_EXCEEDED|ERROR
+  metadata   Json     @default("{}") // never stores customer review text (PII rule)
+  createdAt  DateTime @default(now())
+
+  campaign ReviewCampaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  business Business?       @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, purpose, createdAt])
+  @@index([campaignId])
+  @@map("review_ai_requests")
+}
+
+model Citation {
+  id             String   @id @default(cuid())
+  tenantId       String
+  businessId     String
+  directoryId    String   @db.VarChar(50)   // id in CITATION_DIRECTORIES
+  directoryName  String   @db.VarChar(100)
+  region         String   @default("IN") @db.VarChar(10)
+  tier           Int      @default(1)
+  status         String   @default("PLANNED") @db.VarChar(20) // PLANNED|LISTED|MISMATCH|NOT_LISTED
+  expectedNap    Json     @default("{}")   // { name, phone, address } the listing should carry
+  observedNap    Json?   // only when actually observed
+  observedSource String? @db.VarChar(50)   // 'checker:<provider>' | 'owner' — required with observedNap
+  observedAt     DateTime?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, businessId, directoryId])
+  @@map("citations")
+  @@index([tenantId, businessId, status])
+}

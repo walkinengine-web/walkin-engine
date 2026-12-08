@@ -1,0 +1,11 @@
+{
+  "id": "ind_salons",
+  "section": "07 Industries",
+  "title": "Salons & Spas",
+  "format": "JPG/PNG",
+  "size": "800x600",
+  "transparent": false,
+  "saveTo": "apps/web/public/assets/images/industry_salons.png",
+  "animation": "card fade/scale-in on scroll; image zoom on hover",
+  "copyPaste": "A bright, friendly, clean photograph of a modern luxury salon and spa interior, a stylish mirror station with two salon chairs and a soft plant in the corner, warm welcoming light, landscape 4:3 crop, sharp and professional. No text, no watermark, no visible brand logos, no harsh shadows."
+}

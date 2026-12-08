@@ -1,0 +1,11 @@
+{
+  "id": "ind_agencies",
+  "section": "07 Industries (extra)",
+  "title": "Agencies",
+  "format": "JPG/PNG",
+  "size": "800x600",
+  "transparent": false,
+  "saveTo": "apps/web/public/assets/images/industry_agencies.png",
+  "animation": "card fade/scale-in on scroll; image zoom on hover",
+  "copyPaste": "A bright, friendly, clean photograph of a creative agency studio with desks, screens and mood boards, modern and organized, landscape 4:3 crop, sharp and professional. No text, no watermark, no visible faces, no harsh shadows."
+}

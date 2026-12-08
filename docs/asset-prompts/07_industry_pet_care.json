@@ -1,0 +1,11 @@
+{
+  "id": "ind_pet",
+  "section": "07 Industries",
+  "title": "Pet Care & Grooming",
+  "format": "JPG/PNG",
+  "size": "800x600",
+  "transparent": false,
+  "saveTo": "apps/web/public/assets/images/industry_pet_care.png",
+  "animation": "card fade/scale-in on scroll; image zoom on hover",
+  "copyPaste": "A bright, friendly, clean photograph of a happy, well-groomed dog sitting near a grooming table, warm welcoming light, soft and cute, landscape 4:3 crop, sharp and professional. No text, no watermark, no harsh shadows."
+}

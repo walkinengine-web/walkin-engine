@@ -1,0 +1,31 @@
+// Remaining area checks: dependency health, agency business limit, report lifecycle, deletion + cascade, audit logs.
+import { execFileSync } from 'node:child_process';
+const BASE = 'http://localhost:3001';
+const DB = 'E:/N GBP/tools/validation/db.cjs';
+const db = (code) => execFileSync('node', [DB, code], { encoding: 'utf8' }).trim();
+const sleep = (ms) => new Promise((s) => setTimeout(s, ms));
+const j = async (r) => { const t = await r.text(); try { return JSON.parse(t); } catch { return t; } };
+const call = async (tok, method, path, body) => { await sleep(1050); const r = await fetch(BASE + path, { method, headers: { 'Content-Type': 'application/json', ...(tok ? { Authorization: `Bearer ${tok}` } : {}) }, body: body ? JSON.stringify(body) : undefined }); return { s: r.status, b: await j(r) }; };
+const out = (l, r) => console.log(String(r.s).padEnd(4), l.padEnd(46), JSON.stringify(r.b).slice(0, 220));
+
+out('health/dependencies', await call(null, 'GET', '/health/dependencies'));
+out('health/readiness', await call(null, 'GET', '/health/readiness'));
+const ts = Date.now();
+const reg = await call(null, 'POST', '/auth/register', { email: `fin${ts}@walkin.test`, password: ('Test'.repeat(8)), firstName: 'F', lastName: 'C' });
+const tok = reg.b.token;
+const ob = await call(tok, 'POST', '/onboarding/complete', { businessName: 'Final Cafe', industry: 'Cafe', phone: '+15550003333', website: 'https://example.com', plan: 'FREE_TRIAL' });
+const biz = ob.b?.data?.business?.id;
+const tenantId = ob.b?.data?.tenantId;
+out('agency: 2nd business on trial (limit 1) → expect 4xx', await call(tok, 'POST', '/businesses', { name: 'Second Location', industry: 'Cafe', category: 'Cafe', timezone: 'UTC', currency: 'USD' }));
+out('list businesses', await call(tok, 'GET', '/businesses'));
+const kw = await call(tok, 'POST', '/seo/keywords', { businessId: biz, term: 'cafe near me' });
+const rep = await call(tok, 'POST', '/reports', { businessId: biz, type: 'PERFORMANCE', name: 'Monthly' });
+await sleep(4000);
+out('report read-back (status/fileUrl generated?)', await call(tok, 'GET', `/reports/${rep.b?.data?.id}`));
+out('growth recommendations', await call(tok, 'GET', `/gbp-audit/recommendations/${biz}`));
+console.log('pre-delete rows:', db(`return { kw: await p.keyword.count({where:{businessId:'${biz}'}}), reports: await p.report.count({where:{businessId:'${biz}'}}), tasks: await p.task.count({where:{businessId:'${biz}'}}), agents: await p.agent.count({where:{businessId:'${biz}'}}) }`));
+out('owner deletes own business', await call(tok, 'DELETE', `/businesses/${biz}`));
+console.log('post-delete rows:', db(`return { business: await p.business.count({where:{id:'${biz}'}}), kw: await p.keyword.count({where:{businessId:'${biz}'}}), reports: await p.report.count({where:{businessId:'${biz}'}}), tasks: await p.task.count({where:{businessId:'${biz}'}}), agentsWithBiz: await p.agent.count({where:{businessId:'${biz}'}}) }`));
+console.log('audit logs for tenant:', db(`return { actionLogs: await p.actionLog.count({where:{tenantId:'${tenantId}'}}), events: await p.event.count({where:{tenantId:'${tenantId}'}}), eventTypes: (await p.event.findMany({where:{tenantId:'${tenantId}'}, select:{type:true}})).map(e=>e.type) }`));
+console.log('global audit:', db(`return { actionLogsTotal: await p.actionLog.count(), lastActionLogTypes: (await p.actionLog.findMany({ take: 8, orderBy:{createdAt:'desc'}, select:{ action:true } })).map(a=>a.action) }`));
+console.log('rank snapshots (latest 6):', db(`return (await p.rankingSnapshot.findMany({ take: 6, orderBy:{ checkedAt:'desc' }, select:{ status:true, source:true, error:true, checkedAt:true } })).map(s=>[s.status, s.source, String(s.error||'').slice(0,90), s.checkedAt])`));

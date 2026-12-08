@@ -1,0 +1,11 @@
+{
+  "id": "cta_video_banner",
+  "section": "Final CTA",
+  "title": "Platform video banner",
+  "format": "JPG/PNG",
+  "size": "1200x400",
+  "transparent": false,
+  "saveTo": "apps/web/public/assets/images/platform_video_banner.png",
+  "animation": "soft parallax; play button pulse on hover",
+  "copyPaste": "A very wide cinematic banner for a product video, a stylized SaaS dashboard interface shown with soft depth of field, small abstract data tiles and a rising line chart, lime green #C6F432 and cream #F7F8F2 palette with a warm orange #FF7A1A accent, a subtle centered circular play-button motif, clean modern SaaS look, high resolution. No readable text, no watermark, no harsh edges."
+}

@@ -1,0 +1,29 @@
+node_modules
+.next
+dist
+build
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+
+# ── P0 secret-hygiene: sensitive-shaped artifacts are NOT git-tracked ─────
+# environment backups / any .env variants except the committed .example files
+.env.*
+!.env.example
+!.env.development.example
+!.env.staging.example
+# local database dumps / redis snapshot / source tarballs
+*.sql.gz
+apps/api/backups/
+dump.rdb
+*.tar.gz
+# dev scratch + binary / RDP artifacts
+.probe-out/
+.prisma_lock_test
+screenshot_*.png
+*.dll
+*.rdp
+# TypeScript incremental build info
+*.tsbuildinfo

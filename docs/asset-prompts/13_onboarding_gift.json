@@ -1,0 +1,11 @@
+{
+  "id": "onboarding_gift",
+  "section": "Mobile: Trial Onboarding",
+  "title": "Small gift / reward illustration",
+  "format": "PNG",
+  "size": "512x512",
+  "transparent": true,
+  "saveTo": "apps/web/public/assets/images/onboarding_gift_box.png",
+  "animation": "lid pops open with a small sparkle on reveal",
+  "copyPaste": "A cute small wrapped gift box with a lime-green #C6F432 ribbon, its lid gently popping open with a small warm orange #FF7A1A sparkle and a few tiny lime confetti bits. Clean modern SaaS flat illustration with subtle 2.5D depth, soft rounded geometry, soft gentle drop shadow, isolated on a fully transparent background, high resolution. No text, no watermark, no harsh black outlines."
+}

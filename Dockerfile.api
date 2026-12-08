@@ -1,0 +1,40 @@
+FROM node:20-alpine AS base
+RUN apk add --no-cache libc6-compat openssl
+WORKDIR /app
+
+# Install dependencies
+FROM base AS deps
+COPY package.json package-lock.json* ./
+COPY apps/api/package.json ./apps/api/
+COPY apps/web/package.json ./apps/web/
+COPY packages/shared/package.json ./packages/shared/
+COPY packages/database/package.json ./packages/database/
+COPY packages/config/package.json ./packages/config/
+# npm ci must see every workspace package.json the lockfile records.
+RUN npm ci --include=dev
+
+# Build
+FROM base AS builder
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+# Shared workspace package must be built: the API imports @walkin/shared, which
+# resolves to packages/shared/dist via the workspace symlink.
+RUN npm run build --workspace @walkin/shared
+RUN npx prisma generate --schema packages/database/prisma/schema.prisma
+# nest build (tsc) emits apps/api/dist/main.js — flat layout; node_modules and
+# packages/shared are resolved at runtime, so no webpack bundling.
+RUN npm run build:api
+
+# Production
+FROM base AS runner
+ENV NODE_ENV=production
+RUN addgroup --system --gid 1001 nodejs
+RUN adduser --system --uid 1001 nodejs
+COPY --from=builder --chown=nodejs:nodejs /app/apps/api/dist ./apps/api/dist
+# workspace symlink node_modules/@walkin/shared -> ../packages/shared
+COPY --from=builder --chown=nodejs:nodejs /app/packages/shared ./packages/shared
+COPY --from=builder --chown=nodejs:nodejs /app/node_modules ./node_modules
+COPY --from=builder --chown=nodejs:nodejs /app/package.json ./package.json
+USER nodejs
+EXPOSE 3001
+CMD ["node", "apps/api/dist/main"]

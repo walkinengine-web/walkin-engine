@@ -1,0 +1,11 @@
+{
+  "id": "ind_home",
+  "section": "07 Industries",
+  "title": "Home Services",
+  "format": "JPG/PNG",
+  "size": "800x600",
+  "transparent": false,
+  "saveTo": "apps/web/public/assets/images/industry_home_services.png",
+  "animation": "card fade/scale-in on scroll; image zoom on hover",
+  "copyPaste": "A bright, friendly, clean photograph of a tidy modern home interior with a small neat toolbox set suggesting home repair and services, welcoming daylight, landscape 4:3 crop, sharp and professional. No text, no watermark, no harsh shadows."
+}

@@ -1,0 +1,12 @@
+{
+  "extends": "../../apps/api/tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "../../apps/api/src",
+    "outDir": "../.probe-out",
+    "declaration": false,
+    "sourceMap": false,
+    "incremental": false,
+    "noEmitOnError": false
+  },
+  "include": ["../../apps/api/src/**/*"]
+}

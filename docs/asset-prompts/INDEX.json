@@ -1,0 +1,44 @@
+{
+  "readMe": "WalkIn Engine home-page assets. Open one file = one ChatGPT prompt. Copy the 'copyPaste' field into ChatGPT, save the result to 'saveTo' (filename = id), then tell me which ids are done and I will wire them in + add the animations.",
+
+  "whatIBuildInCode_doNotGenerate": [
+    "22 icons - already crisp SVG in apps/web/src/components/landing/icons.tsx (recolor + animate via CSS)",
+    "Logo + favicon - Wordmark is SVG code (W tile + wordmark)",
+    "4 backgrounds - hero mesh, ink wave, light wave, orange-lime accent (CSS/SVG so they actually move)",
+    "Hero dashboard card (78/100, 4.6, +42%) - already coded in hero.tsx",
+    "Competitor cards (2) - coded + bars animate on reveal",
+    "Review cards (2) - coded",
+    "Report visuals (gauge, line chart, findings) - coded + gauge sweep / line draw animations",
+    "Pricing cards (3) - coded + hover-lift",
+    "06 Workforce agent tiles - coded icon chips",
+    "Mobile screens (checkup 3-step, onboarding 4-step, etc.) - pure UI, coded"
+  ],
+
+  "generateInChatGPT_oneFileEach": [
+    { "file": "01_mascot_hero.json", "id": "mascot_hero", "batch": 1, "note": "optional: I can build this as animated SVG instead - say 'do the mascot SVG'" },
+    { "file": "02_mascot_celebrating.json", "id": "mascot_celebrating", "batch": 1, "note": "optional: I can build this as animated SVG instead" },
+    { "file": "03_industry_salons.json", "id": "ind_salons", "batch": 2 },
+    { "file": "04_industry_restaurants.json", "id": "ind_restaurants", "batch": 2 },
+    { "file": "05_industry_clinics.json", "id": "ind_clinics", "batch": 2 },
+    { "file": "06_industry_retail.json", "id": "ind_retail", "batch": 2 },
+    { "file": "07_industry_pet_care.json", "id": "ind_pet", "batch": 2 },
+    { "file": "08_industry_fitness.json", "id": "ind_fitness", "batch": 3 },
+    { "file": "09_industry_home_services.json", "id": "ind_home", "batch": 3 },
+    { "file": "10_industry_professional.json", "id": "ind_professional", "batch": 3 },
+    { "file": "11_industry_agencies.json", "id": "ind_agencies", "batch": 3 },
+    { "file": "12_industry_multi_location.json", "id": "ind_multi_location", "batch": 3 },
+    { "file": "13_onboarding_gift.json", "id": "onboarding_gift", "batch": 4 },
+    { "file": "14_cta_video_banner.json", "id": "cta_video_banner", "batch": 4 }
+  ],
+
+  "batchOrder": [
+    "Batch 1: mascots (2) - optional, I can SVG these instead",
+    "Batch 2: industries A (5)",
+    "Batch 3: industries B (5)",
+    "Batch 4: one-offs (2)"
+  ],
+
+  "minImagesToGenerate": 14,
+  "minImagesIfIsvgMascots": 12,
+  "optionalLater": "extra mascot poses (team / pointing / thinking) - only if a section needs them; prompts are in docs/CHATGPT_ASSET_PROMPTS.json under assets.mascots"
+}
